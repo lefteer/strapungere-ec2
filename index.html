@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificare la străpungere · SR EN 1992-1-1:2004 (§6.4)</title>
+<meta name="description" content="Verificarea la străpungere a plăcilor de beton armat rezemate pe stâlpi (dală pe stâlp interior), cu breviar de calcul pas cu pas și raport PDF A4 — conform SR EN 1992-1-1:2004 (Eurocod 2), §6.4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ───────────────────────────────────────────────────────────────
+     Paletă „zi și noapte" — apus auriu / bleumarin cu lună.
+     Tot UI-ul cheamă aceste tokenuri, deci ilustrațiile SVG se vopsesc singure.
+     NU modifica tokenurile — sunt identitatea familiei de aplicații.
+     ─────────────────────────────────────────────────────────────── */
+  :root{
+    --bg:#F3EAD1; --surface:#FCF6E6; --surface-2:#F2E8CF; --inset:#ECE0C2;
+    --soil:#E7D7AF; --soil2:#DBC798; --soil3:#CDB783;
+    --ink:#3B3320; --ink-2:#6B5F43; --ink-3:#9A8B68;
+    --line:#E9DCBB; --line-2:#DAC89E;
+    --accent:#DD8E27; --accent-strong:#A8650F; --accent-soft:#F8E7C2;
+    --good:#3C8E64; --good-soft:#E3EFD7; --info-soft:#E9ECF2; --info-ink:#42587A;
+    --on-accent:#3D2C08;
+    --paper-sky:#F6E7C2; --paper-sun:#FDF0C6; --paper-base1:#F4EBD2; --paper-base2:#F2E7CC; --paper-base3:#EEE1C2;
+    --hill-1:#E6D4A6; --hill-2:#D9C28C; --cloud:#FCF7E9;
+    --shadow:0 1px 2px rgba(120,86,30,.07), 0 12px 32px rgba(120,86,30,.12);
+    --radius:20px; --radius-sm:14px; --focus:0 0 0 3px var(--accent-soft),0 0 0 1.5px var(--accent);
+    --serif:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+    --sans:"Nunito",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono:"SFMono-Regular",ui-monospace,Consolas,"Liberation Mono",monospace;
+  }
+  html[data-theme="dark"]{
+    --bg:#161F38; --surface:#202C49; --surface-2:#283557; --inset:#2C3A5E;
+    --soil:#2E3C5D; --soil2:#384876; --soil3:#42528A;
+    --ink:#EDE6D0; --ink-2:#B4BBD2; --ink-3:#7E879F;
+    --line:#2F3D60; --line-2:#3C4D77;
+    --accent:#E6B45C; --accent-strong:#F4CB7C; --accent-soft:#2A3760;
+    --good:#6FC79A; --good-soft:#1F3A33; --info-soft:#1E2C49; --info-ink:#A8C2DE;
+    --on-accent:#1A2236;
+    --paper-sky:#1C2A4E; --paper-sun:#3A2F22; --paper-base1:#18223E; --paper-base2:#161F38; --paper-base3:#131B31;
+    --hill-1:#26345A; --hill-2:#2E3D66; --cloud:#2A3858;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 36px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased;letter-spacing:.005em;
+    font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum","lnum";
+    background:var(--bg);
+    background-image:
+      radial-gradient(125% 70% at 50% -8%, var(--paper-sky) 0%, transparent 52%),
+      radial-gradient(70% 45% at 84% 2%, var(--paper-sun) 0%, transparent 46%),
+      linear-gradient(178deg, var(--paper-base1) 0%, var(--paper-base2) 45%, var(--paper-base3) 100%);
+    background-attachment:fixed}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")}
+  .sym{white-space:nowrap}
+  var,.sym{font-style:italic;font-family:var(--serif)}
+  .shell{max-width:1120px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent-strong)}
+  :focus-visible{outline:none;box-shadow:var(--focus);border-radius:6px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--surface);border:1px solid var(--line-2);
+    padding:8px 14px;border-radius:10px;z-index:60}
+  .skip:focus{left:18px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+  header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper-base2) 80%,transparent);
+    backdrop-filter:saturate(1.15) blur(10px);border-bottom:1px solid var(--line)}
+  .top .shell{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--accent-soft),var(--surface-2));
+    display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line-2);
+    box-shadow:0 2px 6px rgba(74,86,52,.12)}
+  .bw{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .brand .name{font-family:var(--serif);font-size:1.18rem;line-height:1}
+  .brand .name sub{font-size:.62em}
+  .brand .tag{font-size:.82rem;color:var(--ink-3)}
+  /* ── Comutator zi / noapte — identitatea familiei; NU modifica ── */
+  .dnt{position:relative;width:66px;height:32px;border:none;border-radius:999px;cursor:pointer;padding:0;
+    overflow:hidden;flex:none;transition:background .35s ease;
+    background:linear-gradient(180deg,#FCD877 0%,#F0A92F 100%);
+    box-shadow:inset 0 1px 4px rgba(120,70,0,.28), 0 1px 2px rgba(0,0,0,.12)}
+  html[data-theme="dark"] .dnt{background:linear-gradient(180deg,#2E3D5C 0%,#1A2440 100%);
+    box-shadow:inset 0 1px 4px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.2)}
+  .dnt:hover{filter:brightness(1.04)}
+  .dnt:focus-visible{outline:none;box-shadow:var(--focus)}
+  .dnt-day,.dnt-night{position:absolute;inset:0;transition:opacity .35s ease}
+  .dnt-night{opacity:0}
+  html[data-theme="dark"] .dnt-day{opacity:0}
+  html[data-theme="dark"] .dnt-night{opacity:1}
+  .dnt-sun{position:absolute;left:9px;top:8px;width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,#fff 38%,#FFEAA0 72%,rgba(255,234,160,0) 100%);
+    filter:drop-shadow(0 0 4px rgba(255,240,180,.9))}
+  .dnt-crescent{position:absolute;right:12px;top:7px;width:13px;height:13px;border-radius:50%;background:#FBFAF2}
+  .dnt-crescent::before{content:"";position:absolute;right:-3px;top:-2.5px;width:12px;height:12px;border-radius:50%;background:#1F2A45}
+  .dnt-stars,.dnt-stars::before{position:absolute;border-radius:50%;background:#fff}
+  .dnt-stars{right:9px;top:6px;width:1.6px;height:1.6px;
+    box-shadow:-5px 9px 0 .1px #fff,4px 12px 0 -.2px #fff,-12px 4px 0 -.2px #fff,2px 2px 0 -.4px #fff}
+  .dnt-mtn{position:absolute;left:0;right:0;bottom:0;height:13px;
+    clip-path:polygon(0 100%,14% 55%,27% 80%,44% 36%,60% 72%,76% 46%,100% 78%,100% 100%)}
+  .dnt-day .dnt-mtn{background:linear-gradient(180deg,#D9892A,#BE721C);opacity:.9}
+  .dnt-night .dnt-mtn{background:linear-gradient(180deg,#41507180,#2A355080)}
+  .dnt-knob{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;z-index:4;
+    background:radial-gradient(circle at 34% 30%,#fff,#F2ECDB);
+    box-shadow:0 2px 4px rgba(0,0,0,.32),inset 0 -2px 3px rgba(0,0,0,.07);
+    transform:translateX(34px);transition:transform .38s cubic-bezier(.34,1.25,.5,1)}
+  html[data-theme="dark"] .dnt-knob{transform:translateX(0)}
+  @media (prefers-reduced-motion:reduce){.dnt-knob{transition:none}}
+
+  .hero{display:grid;grid-template-columns:1.05fr .9fr;column-gap:18px;row-gap:8px;align-items:center;padding:26px 0 14px;
+    grid-template-areas:"title fig" "lead fig" "rel fig" "note fig"}
+  .hero>h1{grid-area:title}
+  .hero>.lead{grid-area:lead}
+  .hero>figure.art{grid-area:fig}
+  .hero>.relation{grid-area:rel}
+  .hero>.note-intrinsic{grid-area:note}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.005em}
+  .hero p.lead{font-size:.98rem;color:var(--ink-2);margin:0 0 14px;max-width:none}
+  .note-intrinsic{font-size:.9rem;color:var(--ink-2);background:var(--accent-soft);border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;margin:14px 0 0;max-width:none}
+  .note-intrinsic b{color:var(--accent-strong);font-weight:500}
+  img.normfig{display:block;max-width:430px;width:100%;margin:10px auto 2px;border:1px solid var(--line-2);border-radius:8px;background:#fff;padding:8px}
+  .figsrc{display:block;text-align:center;font-size:.76rem;color:var(--ink-3);margin:0 0 6px}
+  .relation{display:inline-flex;align-items:center;gap:14px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 18px;box-shadow:var(--shadow)}
+  .relation .eq{font-family:var(--serif);font-size:1.25rem}
+  .relation .u{font-size:.82rem;color:var(--ink-3)}
+  figure.art{position:relative;overflow:hidden;border:1.5px solid var(--line-2);border-radius:var(--radius);padding:20px 18px 14px;box-shadow:var(--shadow);margin:0;
+    background:radial-gradient(130% 90% at 50% -10%,var(--paper-sun) 0%,transparent 55%),var(--surface)}
+  figure.art svg{display:block;width:100%}
+  figure.art figcaption{font-size:.8rem;color:var(--ink-3);text-align:center;margin-top:10px;font-style:italic}
+
+  .layout{display:grid;grid-template-columns:248px 1fr;gap:30px;padding:14px 0 70px;align-items:start}
+  nav.rail{position:sticky;top:84px;display:flex;flex-direction:column;gap:5px}
+  nav.rail .group{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin:14px 8px 6px}
+  .navitem{text-align:left;border:1px solid transparent;background:transparent;color:var(--ink-2);
+    border-radius:11px;padding:10px 13px;cursor:pointer;font-size:.92rem;font-family:var(--sans);
+    transition:.16s;display:flex;flex-direction:column;gap:1px;width:100%}
+  .navitem small{font-size:.75rem;color:var(--ink-3)}
+  .navitem:hover{background:var(--surface-2)}
+  .navitem[aria-selected="true"]{background:var(--surface);border-color:var(--line-2);color:var(--ink);box-shadow:var(--shadow)}
+  .navitem[aria-selected="true"] small{color:var(--accent-strong)}
+
+  .panel{display:block}
+  .panel[hidden]{display:none}
+  .panel.show{animation:rise .22s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:20px 24px;box-shadow:var(--shadow);margin-bottom:16px;
+    background-image:linear-gradient(180deg,color-mix(in srgb,var(--paper-sun) 22%,var(--surface)) 0%,var(--surface) 90px)}
+  .card h2{font-family:var(--serif);font-weight:500;font-size:1.34rem;margin:0 0 4px;letter-spacing:-.005em}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:1.08rem;margin:18px 0 4px}
+  .ref{font-size:.76rem;color:var(--accent-strong);background:var(--accent-soft);border:1px solid var(--line-2);
+    padding:2px 9px;border-radius:7px;font-weight:500;vertical-align:2px;margin-left:8px;white-space:nowrap}
+  .intro{color:var(--ink-2);margin:.3rem 0 .8rem;max-width:none}
+
+  .fx{font-family:var(--serif);font-size:1.12rem;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:var(--radius-sm);padding:10px 16px;display:flow-root;margin:5px 0 4px;line-height:1.7}
+  .fx .tagn{float:right;margin-left:12px;font-family:var(--sans);font-size:.74rem;color:var(--ink-3)}
+  .fx sub,.fx sup,.eq sub,.eq sup,.bf sub,.bf sup{font-size:.72em}
+  .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .15em}
+  .frac>span:first-child{border-bottom:1.4px solid currentColor;padding:0 .35em}
+  .frac>span:last-child{padding:0 .35em}
+  .root{white-space:nowrap}
+
+  .grid{display:flex;flex-direction:column;gap:8px;margin:13px 0 4px}
+  fieldset{border:none;margin:0;padding:0;min-width:0}
+  legend{font-family:var(--serif);font-weight:400;font-size:1.05rem;padding:0;margin:13px 0 3px}
+  label.field{display:flex;flex-direction:row;align-items:center;gap:14px;font-size:.9rem;color:var(--ink)}
+  label.field .lab{flex:1;min-width:0}
+  label.field .hint{font-size:.76rem;color:var(--ink-3);font-weight:400}
+  input,select{font:inherit;font-size:.92rem;padding:8px 12px;border:1px solid var(--line-2);
+    border-radius:9px;background:var(--surface);color:var(--ink);transition:.15s}
+  .grid label.field>input,.grid label.field>select{flex:0 0 auto;width:160px}
+  .grid label.field>select{width:205px}
+  .ig{flex:0 0 auto;display:inline-flex;align-items:stretch;width:160px;border:1px solid var(--line-2);
+    border-radius:9px;background:var(--surface);overflow:hidden;transition:.15s}
+  .ig:focus-within{border-color:var(--accent);box-shadow:var(--focus)}
+  .ig input{border:none;box-shadow:none;border-radius:0;background:transparent;flex:1 1 auto;width:auto;min-width:0;padding:8px 10px}
+  .ig input:focus-visible{box-shadow:none}
+  .ig .unit{flex:0 0 auto;display:flex;align-items:center;padding:0 9px;font-size:.76rem;
+    color:var(--ink-3);background:var(--surface-2);border-left:1px solid var(--line-2);white-space:nowrap}
+  .ig-step{width:182px}
+  .ig-step input{text-align:center;padding-left:4px;padding-right:4px}
+  .ig-step .unit{padding:0 7px}
+  .ig input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .ig input[type=number]::-webkit-outer-spin-button,.ig input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .ig .stp{flex:0 0 auto;width:34px;border:none;background:var(--surface-2);color:var(--accent-strong);
+    font-size:1.15rem;line-height:1;cursor:pointer;font-family:var(--sans);font-weight:700;padding:0;
+    display:flex;align-items:center;justify-content:center;transition:.12s;user-select:none}
+  .ig .stp:hover{background:var(--accent-soft)}
+  .ig .stp:active{transform:scale(.88)}
+  .ig .stp.dec{border-right:1px solid var(--line-2)}
+  .ig .stp.inc{border-left:1px solid var(--line-2)}
+  input:hover,select:hover{border-color:var(--ink-3)}
+  input:focus-visible,select:focus-visible{outline:none;border-color:var(--accent);box-shadow:var(--focus)}
+
+  .actions{display:flex;gap:11px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .btn{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff) 0%,var(--accent) 100%);
+    color:var(--on-accent);border:none;padding:11px 24px;border-radius:13px;font-weight:700;
+    font-size:.94rem;font-family:var(--sans);cursor:pointer;transition:.16s;display:inline-block;
+    box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 38%,transparent)}
+  .btn:hover{filter:brightness(1.05) saturate(1.04);box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 48%,transparent);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0) scale(.985)}
+  .btn-soft{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line-2);
+    padding:9px 15px;border-radius:10px;font-size:.86rem;cursor:pointer;font-family:var(--sans);
+    display:inline-block;transition:.15s}
+  .btn-soft:hover{border-color:var(--ink-3);color:var(--ink)}
+  .btn-pdf{background:var(--accent-soft);color:var(--accent-strong);border:1.5px solid var(--accent);font-weight:600}
+  .btn-pdf:hover{border-color:var(--accent-strong);color:var(--accent-strong);background:color-mix(in srgb,var(--accent-soft) 78%,var(--accent) 14%)}
+  .err{color:#b0432a;font-size:.84rem;display:none}
+  html[data-theme="dark"] .err{color:#f0997b}
+  .err.show{display:inline}
+
+  .result{display:none;margin-top:20px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--radius);padding:20px 22px}
+  .result.show{display:block;animation:rise .2s ease}
+  .res-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .res-label{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);margin-bottom:3px}
+  .res-val{font-family:var(--serif);font-size:1.15rem;color:var(--ink-2)}
+  .res-val b{font-size:1.95rem;color:var(--ink);font-weight:400;letter-spacing:-.01em}
+  .res-val .unit{font-size:.95rem;color:var(--ink-3)}
+  .res-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .res-note{font-size:.88rem;color:var(--ink-2);margin:13px 0 0}
+  .res-note.method-note{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:8px 12px}
+  details.steps{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+  details.steps summary,details.fold summary{cursor:pointer;list-style:none}
+  details.steps summary{font-size:.85rem;color:var(--accent-strong)}
+  details.steps summary::-webkit-details-marker,details.fold summary::-webkit-details-marker{display:none}
+  details.steps summary::before{content:"▸ ";color:var(--ink-3)}
+  details.steps[open] summary::before{content:"▾ "}
+  details.steps pre{font-family:var(--mono);font-size:.82rem;line-height:1.75;color:var(--ink-2);
+    white-space:pre-wrap;margin:11px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+
+  .aside{display:flex;gap:11px;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:var(--radius-sm);padding:13px 16px;margin:14px 0;font-size:.88rem;color:var(--ink-2)}
+  .aside .ic{color:var(--accent-strong);flex:none;margin-top:1px;font-weight:700}
+  .limit{background:var(--surface-2);border:1px solid var(--line-2);border-left:3px solid var(--accent);
+    border-radius:var(--radius-sm);padding:12px 15px;margin:14px 0 0;font-size:.88rem;color:var(--ink-2)}
+  .limit .lh{display:flex;align-items:center;gap:7px;font-family:var(--sans);font-size:.72rem;
+    letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--accent-strong);margin-bottom:4px}
+  .limit .lh::before{content:"△";font-size:.8rem}
+  .limit p{margin:6px 0 0}
+  .limit p:first-of-type{margin-top:0}
+  .limit b{color:var(--ink);font-weight:600}
+  .limit .cite{margin:6px 0 0}
+  .breviar{list-style:none;counter-reset:bv;margin:12px 0 0;padding:0}
+  .breviar>li{counter-increment:bv;position:relative;padding:0 0 14px 30px;margin:0}
+  .breviar>li::before{content:counter(bv);position:absolute;left:0;top:0;width:20px;height:20px;
+    display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.72rem;font-weight:600;
+    color:var(--accent-strong);background:var(--accent-soft);border:1px solid var(--line-2);border-radius:50%}
+  .breviar>li:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:22px;bottom:2px;width:1px;background:var(--line-2)}
+  .bhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .bt{font-weight:600;font-size:.88rem;color:var(--ink)}
+  .bref{font-family:var(--sans);font-size:.7rem;color:var(--accent-strong);background:var(--accent-soft);
+    border:1px solid var(--line-2);padding:1px 7px;border-radius:6px;white-space:nowrap;flex:none}
+  .bf{font-family:var(--serif);font-size:1.02rem;margin:3px 0 0;color:var(--ink)}
+  .bw2{font-size:.82rem;color:var(--ink-3);margin:3px 0 0}
+  .calc{display:grid;grid-template-columns:auto 1fr;column-gap:.45em;align-items:baseline;
+    font-family:var(--serif);font-size:1.02rem;margin:4px 0 0;color:var(--ink);line-height:1.5}
+  .calc .lhs{grid-column:1;grid-row:1;text-align:right}
+  .calc .rhs{grid-column:2}
+  .calc .rhs.fin{color:var(--accent-strong)}
+  .dlist{display:grid;grid-template-columns:auto 1fr;column-gap:.5em;row-gap:2px;align-items:baseline;
+    font-family:var(--serif);font-size:1.02rem;margin:4px 0 0;color:var(--ink)}
+  .dlist .dk{grid-column:1;text-align:right;color:var(--ink-2)}
+  .dlist .dv{grid-column:2}
+  details.fold{border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 16px;margin:16px 0 0;background:var(--surface-2)}
+  details.fold>summary{padding:13px 0;font-size:.92rem;color:var(--ink);font-weight:500}
+  details.fold>summary::before{content:"+ ";color:var(--accent-strong)}
+  details.fold[open]>summary::before{content:"– "}
+  details.fold .body{padding:0 0 14px;font-size:.9rem;color:var(--ink-2)}
+  details.fold .body p{margin:0 0 10px}
+  details.fold .body ul{margin:0 0 10px;padding-left:18px}
+  details.fold .body li{margin:4px 0}
+  .cite{display:block;border-left:2px solid var(--line-2);padding:2px 0 2px 12px;margin:8px 0;color:var(--ink-2);font-size:.86rem}
+  .cite b{font-weight:500;color:var(--ink)}
+
+  .panel-art{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;margin:6px 0 18px}
+  .panel-art .figcap{font-size:.78rem;color:var(--ink-3);text-align:center;margin-top:8px}
+
+  .chooser{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+  .choice{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px 16px;display:flex;flex-direction:column;gap:6px}
+  .choice .ttl{font-weight:500}
+  .choice .have{font-size:.84rem;color:var(--ink-2)}
+  .choice .have b{font-weight:600;color:var(--ink)}
+  .choice .lim{font-size:.8rem;color:var(--ink-2);line-height:1.5;border-top:1px dashed var(--line-2);padding-top:7px;margin-top:1px}
+  .choice .lim b{color:var(--accent-strong);font-weight:600}
+  .choice .go{margin-top:auto;align-self:flex-start;font-size:.85rem;color:var(--accent-strong);background:var(--accent-soft);
+    border:1px solid var(--line-2);border-radius:9px;padding:7px 13px;cursor:pointer}
+  .choice .go:hover{border-color:var(--accent)}
+
+  table{border-collapse:collapse;width:100%;font-size:.86rem;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:8px 11px;text-align:center}
+  th{background:var(--surface-2);font-weight:500;color:var(--ink)}
+  .tablewrap{overflow-x:auto;border-radius:10px}
+
+  /* badge de auto-verificare (teste golden rulate în browser) */
+  .selftest{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;padding:4px 12px;border-radius:999px;
+    border:1px solid var(--line-2);background:var(--good-soft);color:var(--good);font-weight:600;cursor:pointer}
+  .selftest.bad{background:#F6DDD3;color:#9C3B1F;border-color:#D9A08A}
+  html[data-theme="dark"] .selftest.bad{background:#3A241C;color:#F0997B;border-color:#6B4434}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--ink-3);font-size:.84rem}
+  footer .shell{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:11px;font-size:.86rem;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  sub,sup{line-height:0}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;grid-template-areas:none;gap:14px;padding:22px 0 8px}
+    .hero>h1,.hero>.lead,.hero>figure.art,.hero>.relation,.hero>.note-intrinsic{grid-area:auto}
+    .hero h1{font-size:1.58rem}
+    .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding:6px 0 60px}
+    nav.rail{position:sticky;top:63px;z-index:15;min-width:0;flex-direction:row;flex-wrap:nowrap;gap:8px;
+      overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+      margin:0 -22px;padding:10px 22px;scroll-padding-inline:22px;
+      background:color-mix(in srgb,var(--paper-base2) 90%,transparent);
+      backdrop-filter:saturate(1.15) blur(10px);border-bottom:1px solid var(--line)}
+    nav.rail::-webkit-scrollbar{display:none}
+    nav.rail .group{display:none}
+    .navitem{flex:0 0 auto;width:auto;white-space:nowrap;flex-direction:row;align-items:center;
+      border:1px solid var(--line-2);background:var(--surface);border-radius:999px;
+      padding:8px 16px;font-size:.9rem;box-shadow:none;transition:.16s}
+    .navitem small{display:none}
+    .navitem[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);
+      color:var(--ink);box-shadow:none;font-weight:600}
+  }
+  @media (max-width:560px){
+    .shell{padding:0 14px}
+    nav.rail{margin:0 -14px;padding:10px 14px;scroll-padding-inline:14px}
+    .brand .tag{display:none}
+    .hero{padding:18px 0 6px}
+    .hero h1{font-size:1.42rem;margin-bottom:8px}
+    .hero p.lead{font-size:.95rem;margin-bottom:12px}
+    .relation{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 15px}
+    .relation .eq{font-size:1.2rem}
+    .note-intrinsic{padding:10px 13px;margin-top:12px}
+    .card{padding:16px 16px;border-radius:16px}
+    .card h2{font-size:1.2rem}
+    .card h3{font-size:1.02rem}
+    .ref{margin-left:0;display:inline-block;margin-top:4px}
+    .fx{padding:10px 13px;font-size:1.04rem}
+    figure.art{padding:14px}
+    .panel-art{padding:11px}
+    details.fold{padding:0 14px}
+    .result{padding:16px 16px}
+    .res-val b{font-size:1.7rem}
+    .grid label.field{flex-direction:column;align-items:stretch;gap:5px}
+    .grid label.field .lab{justify-content:space-between}
+    .grid label.field>input,.grid label.field>select{width:auto}
+    .grid label.field .ig{width:100%}
+    .grid label.field.has-step{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
+    .grid label.field.has-step .lab{flex:1;min-width:90px;line-height:1.3}
+    .grid label.field.has-step .ig{width:160px;flex:0 0 auto}
+    .grid label.field.has-step .ig .stp{width:30px}
+    .grid label.field.has-step .hint{font-size:.74rem;color:var(--ink-3)}
+    .chooser{grid-template-columns:1fr;gap:12px}
+    footer .shell{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Sari la conținut</a>
+
+<header class="top">
+  <div class="shell">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="6" width="20" height="6" rx="1" fill="var(--accent)"/>
+          <rect x="9" y="14" width="6" height="7" rx="1" fill="var(--accent-strong)"/>
+          <path d="M9 14 L4.5 6.5 M15 14 L19.5 6.5" stroke="var(--accent-strong)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="bw">
+        <span class="name sym">v<sub>Rd,c</sub></span>
+        <span class="tag">· străpungere dală–stâlp · SR EN 1992-1-1:2004</span>
+      </div>
+    </div>
+    <button class="dnt" id="themeBtn" role="switch" aria-checked="false" aria-label="Schimbă tema: zi / noapte" title="Zi / noapte">
+      <span class="dnt-day" aria-hidden="true"><span class="dnt-sun"></span><span class="dnt-mtn"></span></span>
+      <span class="dnt-night" aria-hidden="true"><span class="dnt-stars"></span><span class="dnt-crescent"></span><span class="dnt-mtn"></span></span>
+      <span class="dnt-knob" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <section class="hero">
+    <h1>Verificarea la străpungere a plăcii <span class="sym">v<sub>Rd,c</sub></span></h1>
+    <p class="lead">La dalele rezemate direct pe stâlpi, reacțiunea concentrată tinde să „împingă"
+      stâlpul prin placă pe un con înclinat la 26,6°. Verificarea EC2 compară efortul
+      <span class="sym">v<sub>Ed</sub></span> pe perimetrul de referință <span class="sym">u<sub>1</sub></span>
+      (la 2<span class="sym">d</span> de stâlp) cu rezistența <span class="sym">v<sub>Rd,c</sub></span>,
+      iar la fața stâlpului cu <span class="sym">v<sub>Rd,max</sub></span>.</p>
+    <figure class="art">
+      <svg width="100%" viewBox="0 0 460 208" role="img" aria-labelledby="h-t h-d">
+        <title id="h-t">Modelul de străpungere al dalei rezemate pe stâlp</title>
+        <desc id="h-d">Secțiune printr-o dală pe stâlp: conul de străpungere pornește de la fața stâlpului sub un unghi de 26,6 grade; perimetrul de calcul u1 se află la distanța 2d de fața stâlpului.</desc>
+        <!-- încărcarea distribuită pe placă -->
+        <g stroke="var(--ink-3)" stroke-width="1.2">
+          <line x1="60" y1="34" x2="60" y2="52"/><line x1="120" y1="34" x2="120" y2="52"/>
+          <line x1="180" y1="34" x2="180" y2="52"/><line x1="280" y1="34" x2="280" y2="52"/>
+          <line x1="340" y1="34" x2="340" y2="52"/><line x1="400" y1="34" x2="400" y2="52"/>
+        </g>
+        <g fill="var(--ink-3)">
+          <path d="M60 58 l-3.5 -7 h7 z"/><path d="M120 58 l-3.5 -7 h7 z"/><path d="M180 58 l-3.5 -7 h7 z"/>
+          <path d="M280 58 l-3.5 -7 h7 z"/><path d="M340 58 l-3.5 -7 h7 z"/><path d="M400 58 l-3.5 -7 h7 z"/>
+        </g>
+        <!-- dala -->
+        <rect x="26" y="60" width="408" height="46" fill="var(--soil)" stroke="var(--line-2)" stroke-width="1.5"/>
+        <!-- stâlpul -->
+        <rect x="204" y="106" width="52" height="62" fill="var(--soil2)" stroke="var(--line-2)" stroke-width="1.5"/>
+        <!-- conul de străpungere (elementul-cheie) -->
+        <line x1="204" y1="106" x2="112" y2="60" stroke="var(--accent-strong)" stroke-width="2.2"/>
+        <line x1="256" y1="106" x2="348" y2="60" stroke="var(--accent-strong)" stroke-width="2.2"/>
+        <!-- perimetrul u1 la 2d -->
+        <line x1="112" y1="54" x2="112" y2="112" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <line x1="348" y1="54" x2="348" y2="112" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <!-- unghiul θ -->
+        <path d="M 282 106 A 26 26 0 0 0 279 94" fill="none" stroke="var(--ink-2)" stroke-width="1.2"/>
+        <!-- reacțiunea V_Ed -->
+        <line x1="230" y1="202" x2="230" y2="178" stroke="var(--accent-strong)" stroke-width="2.4"/>
+        <path d="M230 172 l-5 10 h10 z" fill="var(--accent-strong)"/>
+        <!-- cote -->
+        <g stroke="var(--ink-2)" stroke-width="1">
+          <line x1="112" y1="46" x2="204" y2="46"/>
+          <line x1="112" y1="42" x2="112" y2="50"/><line x1="204" y1="42" x2="204" y2="50"/>
+          <line x1="444" y1="60" x2="444" y2="106"/>
+          <line x1="440" y1="60" x2="448" y2="60"/><line x1="440" y1="106" x2="448" y2="106"/>
+        </g>
+        <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="var(--ink-2)">
+          <text x="150" y="40">2d</text>
+          <text x="456" y="88" text-anchor="end">d</text>
+          <text x="104" y="124" text-anchor="end">u<tspan dy="3" font-size="9">1</tspan></text>
+          <text x="356" y="124">u<tspan dy="3" font-size="9">1</tspan></text>
+          <text x="240" y="198">V<tspan dy="3" font-size="9">Ed</tspan></text>
+          <text x="290" y="98">θ = 26,6°</text>
+        </g>
+      </svg>
+      <figcaption>Conul de străpungere și perimetrul de calcul u₁ la 2d — după fig. 6.12, EC2 §6.4.1 (schemă proprie, non-normativă).</figcaption>
+    </figure>
+    <div class="relation"><span class="eq">v<sub>Ed</sub> = β·V<sub>Ed</sub>/(u<sub>1</sub>·d) ≤ v<sub>Rd,c</sub></span><span class="u">MPa · V<sub>Ed</sub> [kN] · u<sub>1</sub>, d [mm]</span></div>
+    <p class="note-intrinsic"><b>De reținut:</b> dacă v<sub>Ed,0</sub> la fața stâlpului depășește
+      v<sub>Rd,max</sub>, armăturile de străpungere nu mai ajută — se schimbă geometria
+      (placă mai groasă, stâlp mai mare, capitel).</p>
+  </section>
+
+  <div class="layout">
+    <nav class="rail" id="rail" role="tablist" aria-label="Metode de calcul">
+      <button class="navitem" role="tab" id="tab-ghid" aria-selected="true" aria-controls="p-ghid">Ghid &amp; domeniu<small>ce acoperă</small></button>
+      <button class="navitem" role="tab" id="tab-calc" aria-selected="false" aria-controls="p-calc">Verificare străpungere<small>EC2 §6.4.2–6.4.5</small></button>
+      <button class="navitem" role="tab" id="tab-armare" aria-selected="false" aria-controls="p-armare">Armare de străpungere<small>EC2 §6.4.5 · §9.4.3</small></button>
+      <button class="navitem" role="tab" id="tab-radier" aria-selected="false" aria-controls="p-radier">Radiere &amp; fundații<small>EC2 §6.4.4(2) · NP 112</small></button>
+      <button class="navitem" role="tab" id="tab-perete" aria-selected="false" aria-controls="p-perete">Capăt de perete<small>arie alungită</small></button>
+      <button class="navitem" role="tab" id="tab-fig" aria-selected="false" aria-controls="p-fig">Figurile normativului<small>fig. 6.12–9.10</small></button>
+    </nav>
+
+    <main id="main">
+      <section class="panel card" id="p-ghid" role="tabpanel" aria-labelledby="tab-ghid" tabindex="-1">
+        <h2>Ce verifică aplicația?</h2>
+        <p class="intro">Verificarea la străpungere din EC2 se face în două locuri: pe perimetrul de
+          calcul de referință <span class="sym">u<sub>1</sub></span> (la 2<span class="sym">d</span> de stâlp,
+          contra <span class="sym">v<sub>Rd,c</sub></span>) și la fața stâlpului (pe
+          <span class="sym">u<sub>0</sub></span>, contra <span class="sym">v<sub>Rd,max</sub></span>).
+          Aplicația acoperă cazul uzual din proiectare: <b>dală plină rezemată pe stâlp interior</b>,
+          fără armături de străpungere existente.</p>
+        <div class="chooser">
+          <div class="choice"><div class="ttl">Stâlp interior dreptunghiular</div>
+            <div class="have"><b>Ce date îți trebuie:</b> c<sub>1</sub>, c<sub>2</sub>, d<sub>y</sub>, d<sub>z</sub>,
+              f<sub>ck</sub>, ρ<sub>ly</sub>, ρ<sub>lz</sub>, V<sub>Ed</sub> (+ M<sub>Ed</sub> dacă vrei β calculat).</div>
+            <div class="lim"><b>β</b> — recomandat 1,15 (fig. 6.21N) sau calculat din M<sub>Ed</sub> (ec. 6.39 + tab. 6.1).</div>
+            <button class="go" data-go="calc">Deschide calculul</button></div>
+          <div class="choice"><div class="ttl">Stâlp interior circular</div>
+            <div class="have"><b>Ce date îți trebuie:</b> D, d<sub>y</sub>, d<sub>z</sub>, f<sub>ck</sub>,
+              ρ<sub>ly</sub>, ρ<sub>lz</sub>, V<sub>Ed</sub> (+ M<sub>Ed</sub>).</div>
+            <div class="lim"><b>β</b> — recomandat 1,15 sau calculat cu formula dedicată stâlpilor circulari (ec. 6.42).</div>
+            <button class="go" data-go="calc">Deschide calculul</button></div>
+          <div class="choice"><div class="ttl">Armare de străpungere <span class="ref">§6.4.5 · §9.4.3</span></div>
+            <div class="have"><b>Ce date îți trebuie:</b> rezultatul verificării + tipul de armare
+              (etrieri / bare înclinate / gujoane), f<sub>yk</sub>, s<sub>r</sub>, s<sub>t</sub>, α.</div>
+            <div class="lim">Dimensionează A<sub>sw</sub> (ec. 6.52), A<sub>sw,min</sub> (ec. 9.11) și
+              perimetrul exterior u<sub>out,ef</sub> (ec. 6.54). <b>Gujoanele</b> sunt tratate acoperitor
+              per ec. 6.52 — capacitatea comercială vine din agrementul ETA.</div>
+            <button class="go" data-go="armare">Deschide armarea</button></div>
+          <div class="choice"><div class="ttl">Radiere &amp; fundații izolate <span class="ref">§6.4.4(2) · NP 112</span></div>
+            <div class="have"><b>Ce date îți trebuie:</b> geometria stâlpului, radierul (d, ρ),
+              N<sub>Fd</sub> și presiunea netă pe teren p<sub>net</sub>.</div>
+            <div class="lim">Scade reacțiunea terenului (V<sub>Ed,red</sub>, ec. 6.48) și iterează
+              perimetrul critic la a &lt; 2d cu sporul 2d/a (ec. 6.50). Legat cu NP 112/2014
+              §II.6.1.1(c) și §II.8.2(4).</div>
+            <button class="go" data-go="radier">Deschide radierul</button></div>
+          <div class="choice"><div class="ttl">Capăt de perete <span class="ref">arie alungită</span></div>
+            <div class="have"><b>Ce date îți trebuie:</b> grosimea peretelui c<sub>1</sub>, lungimea
+              capătului c<sub>2</sub>, d, ρ, V<sub>Ed</sub>, β.</div>
+            <div class="lim">Perimetru dreptunghiular alungit + β recomandat de margine (1,4).
+              Avertizează la c<sub>2</sub>/c<sub>1</sub> &gt; 4 (verificare locală la capete).</div>
+            <button class="go" data-go="perete">Deschide capătul de perete</button></div>
+          <div class="choice"><div class="ttl">Ce NU acoperă</div>
+            <div class="lim">Dale cu capiteluri (§6.4.2(8)–(11)) · goluri lângă stâlp (§6.4.2(3)) ·
+              tratarea completă a stâlpilor de margine/colț cu perimetrul redus u<sub>1</sub>* ·
+              capacitatea de agrement (ETA) a gujoanelor comerciale (§6.4.5(5)) · verificarea
+              structurală a pereților paharului (NP 112 §II.6.2.3). Pentru margine/colț, β recomandat
+              (1,4 / 1,5) e oferit informativ.</div></div>
+        </div>
+        <img class="normfig" src="figuri/fig-6-12.png" alt="Figura 6.12 din SR EN 1992-1-1: modelul pentru verificarea la străpungere — secțiune cu conul la 26,6 grade și vedere în plan cu perimetrul u1">
+        <span class="figsrc">SR EN 1992-1-1:2004, Figura 6.12 — Model pentru verificarea la străpungere la starea limită ultimă.</span>
+      </section>
+
+      <section class="panel card" id="p-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="-1" hidden>
+        <h2>Verificare la străpungere — dală pe stâlp <span class="ref">SR EN 1992-1-1:2004 · §6.4.2–6.4.5</span></h2>
+        <p class="intro">Introdu geometria, betonul și armarea; primești v<sub>Ed</sub>, v<sub>Rd,c</sub>,
+          v<sub>Rd,max</sub> și verdictul, cu breviarul complet pas cu pas.</p>
+        <div class="fx">v<sub>Ed</sub> = β·V<sub>Ed</sub>/(u<sub>1</sub>·d) <span class="tagn">ec. (6.38)</span></div>
+        <div class="fx">v<sub>Rd,c</sub> = C<sub>Rd,c</sub>·k·(100·ρ<sub>l</sub>·f<sub>ck</sub>)<sup>1/3</sup> + k<sub>1</sub>·σ<sub>cp</sub> ≥ v<sub>min</sub> + k<sub>1</sub>·σ<sub>cp</sub> <span class="tagn">ec. (6.47)</span></div>
+        <fieldset>
+          <legend>Geometrie</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Forma stâlpului <span class="hint">aria încărcată = secțiunea stâlpului</span></span>
+              <select id="calc_shape"><option value="rect">dreptunghiular c₁ × c₂</option><option value="circ">circular, diametru D</option></select></label>
+            <label class="field" id="f_c1"><span class="lab">Latura c<sub>1</sub> <span class="hint">paralelă cu excentricitatea</span></span>
+              <input type="number" id="calc_c1" value="400" min="100" max="2000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field" id="f_c2"><span class="lab">Latura c<sub>2</sub> <span class="hint">perpendiculară pe excentricitate</span></span>
+              <input type="number" id="calc_c2" value="400" min="100" max="2000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field" id="f_D" style="display:none"><span class="lab">Diametrul stâlpului D</span>
+              <input type="number" id="calc_D" value="450" min="100" max="2000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">Înălțimea utilă d<sub>y</sub> <span class="hint">pe direcția y</span></span>
+              <input type="number" id="calc_dy" value="215" min="50" max="1000" data-step="5"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">Înălțimea utilă d<sub>z</sub> <span class="hint">pe direcția z</span></span>
+              <input type="number" id="calc_dz" value="205" min="50" max="1000" data-step="5"><span class="hint">mm</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Materiale și armare</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Rezistența betonului f<sub>ck</sub> <span class="hint">C25/30 → 25</span></span>
+              <input type="number" id="calc_fck" value="25" min="12" max="90" data-step="5"><span class="hint">MPa</span></label>
+            <label class="field"><span class="lab">Coeficient parțial γ<sub>C</sub> <span class="hint">1,5 permanent · 1,2 accidental (tab. 2.1N)</span></span>
+              <input type="number" id="calc_gc" value="1.5" min="1" max="2" data-step="0.05"></label>
+            <label class="field"><span class="lab">Coeficient de armare ρ<sub>ly</sub> <span class="hint">raport — 0,008 = 0,8 % · mediat pe b<sub>stâlp</sub>+3d de fiecare parte</span></span>
+              <input type="number" id="calc_rly" value="0.008" min="0.0005" max="0.04" data-step="0.001"></label>
+            <label class="field"><span class="lab">Coeficient de armare ρ<sub>lz</sub></span>
+              <input type="number" id="calc_rlz" value="0.008" min="0.0005" max="0.04" data-step="0.001"></label>
+            <label class="field"><span class="lab">Efort de compresiune σ<sub>cp</sub> <span class="hint">0 fără precomprimare</span></span>
+              <input type="number" id="calc_scp" value="0" min="0" max="15" data-step="0.1"><span class="hint">MPa</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Încărcare</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Forța de străpungere V<sub>Ed</sub> <span class="hint">reacțiunea de calcul din stâlp, SLU</span></span>
+              <input type="number" id="calc_ved" value="900" min="1" max="20000" data-step="25"><span class="hint">kN</span></label>
+            <label class="field"><span class="lab">Factorul β <span class="hint">excentricitatea reacțiunii</span></span>
+              <select id="calc_bmode"><option value="fixed">valoare recomandată (fig. 6.21N)</option><option value="calc">calculat din M_Ed (ec. 6.39 / 6.42)</option></select></label>
+            <label class="field" id="f_bfix"><span class="lab">β recomandat <span class="hint">1,15 interior · 1,4 margine · 1,5 colț</span></span>
+              <input type="number" id="calc_bfix" value="1.15" min="1" max="2" data-step="0.05"></label>
+            <label class="field" id="f_med" style="display:none"><span class="lab">Momentul neechilibrat M<sub>Ed</sub> <span class="hint">0 = încărcare centrică (β = 1)</span></span>
+              <input type="number" id="calc_med" value="0" min="0" max="5000" data-step="10"><span class="hint">kNm</span></label>
+          </div>
+        </fieldset>
+        <div class="limit"><div class="lh">Limitele metodei</div>
+          <p><b>ρ<sub>l</sub> ≤ 0,02</b> și <b>k ≤ 2,0</b> — plafoane explicite din normativ; aplicația
+            plafonează, nu extrapolează. <b>f<sub>ck</sub></b> 12–90 MPa (peste 50 MPa primești avertisment).</p>
+          <p>β calculat presupune stâlp <b>interior</b>; β recomandat 1,15 e valabil doar dacă
+            stabilitatea laterală nu depinde de cadrul dală–stâlpi și deschiderile adiacente nu diferă
+            cu mai mult de 25% (§6.4.3(6)).</p>
+          <span class="cite"><b>SR EN 1992-1-1:2004, §6.4.4(1):</b> „k = 1 + √(200/d) ≤ 2,0 cu d în mm … ρ<sub>l</sub> = √(ρ<sub>ly</sub>·ρ<sub>lz</sub>) ≤ 0,02".</span>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="UI.calc()">Calculează</button>
+          <span class="err" id="calc_err"></span>
+        </div>
+        <div class="result" id="calc_res" aria-live="polite"></div>
+        <div class="aside"><span class="ic">↗</span><div>Verificarea are două locuri: pe
+          <b>u<sub>1</sub></b> (la 2d, contra v<sub>Rd,c</sub>) apare cererea reală de forfecare, iar la
+          <b>fața stâlpului</b> (pe u<sub>0</sub>, contra v<sub>Rd,max</sub>) se verifică zdrobirea
+          bielelor. u<sub>1</sub> se trasează la 2d cu colțuri rotunjite (fig. 6.13), de unde
+          u<sub>1</sub> = 2(c<sub>1</sub>+c<sub>2</sub>) + 4πd la dreptunghi și π(D+4d) la cerc.</div></div>
+        <img class="normfig" src="figuri/fig-6-13.png" alt="Figura 6.13 din SR EN 1992-1-1: tipuri de perimetre de calcul de referință în jurul ariilor încărcate">
+        <span class="figsrc">SR EN 1992-1-1:2004, Figura 6.13 — Tipuri de perimetre de calcul de referință în jurul ariilor încărcate (u₁ la 2d, colțuri rotunjite).</span>
+        <details class="fold"><summary>β și W<sub>1</sub> în detaliu — momentul neechilibrat și tabelul 6.1</summary>
+          <div class="body">
+            <p>Când stâlpul transmite dalei și un moment (M<sub>Ed</sub> ≠ 0), forfecarea pe perimetrul
+              u<sub>1</sub> nu mai e uniformă — pe o parte crește. <b>β</b> transformă acest vârf într-un
+              spor pe efortul mediu: β = 1 + k·(M<sub>Ed</sub>/V<sub>Ed</sub>)·(u<sub>1</sub>/W<sub>1</sub>)
+              (ec. 6.39), cu k din tabelul 6.1 (funcție de c<sub>1</sub>/c<sub>2</sub>) și W<sub>1</sub>
+              modulul perimetrului (ec. 6.41). La M<sub>Ed</sub> = 0 → β = 1. Fără M<sub>Ed</sub> cunoscut
+              folosești valorile recomandate 1,15 / 1,4 / 1,5 (fig. 6.21N), valabile în condițiile §6.4.3(6).</p>
+            <div class="tablewrap"><table>
+              <thead><tr><th>c<sub>1</sub>/c<sub>2</sub></th><th>≤ 0,5</th><th>1,0</th><th>2,0</th><th>≥ 3,0</th></tr></thead>
+              <tbody><tr><td><b>k</b></td><td>0,45</td><td>0,60</td><td>0,70</td><td>0,80</td></tr></tbody>
+            </table></div>
+            <p style="font-size:.8rem;color:var(--ink-3)">Tabelul 6.1 — transcris integral; între valori aplicația interpolează liniar (convenție de implementare).</p>
+            <img class="normfig" src="figuri/fig-6-19.png" alt="Figura 6.19 din SR EN 1992-1-1: repartiția eforturilor de forfecare datorită unui moment neechilibrat">
+            <span class="figsrc">SR EN 1992-1-1:2004, Figura 6.19 — Repartiția eforturilor de forfecare din moment neechilibrat, la joncțiunea dală–stâlp interior.</span>
+          </div></details>
+      </section>
+
+      <section class="panel card" id="p-armare" role="tabpanel" aria-labelledby="tab-armare" tabindex="-1" hidden>
+        <h2>Armare de străpungere — dimensionare <span class="ref">SR EN 1992-1-1:2004 · §6.4.5 + §9.4.3</span></h2>
+        <p class="intro">Când v<sub>Ed</sub> &gt; v<sub>Rd,c</sub> și bielele nu se zdrobesc, se dispun
+          armături de străpungere. Aici afli <b>A<sub>sw</sub></b> necesară pe un rând, aria minimă
+          A<sub>sw,min</sub> și cât de departe se întind (u<sub>out,ef</sub>).</p>
+        <div class="fx">v<sub>Rd,cs</sub> = 0,75·v<sub>Rd,c</sub> + 1,5·(d/s<sub>r</sub>)·A<sub>sw</sub>·f<sub>ywd,ef</sub>·sinα / (u<sub>1</sub>·d) <span class="tagn">ec. (6.52)</span></div>
+        <div class="aside"><span class="ic">↗</span><div>Rezolvăm ec. 6.52 pentru A<sub>sw</sub>
+          impunând v<sub>Rd,cs</sub> ≥ v<sub>Ed</sub>. Betonul contribuie cu doar <b>0,75·v<sub>Rd,c</sub></b>
+          când sunt armături (restul îl duc barele). f<sub>ywd,ef</sub> = min(250 + 0,25·d, f<sub>ywd</sub>)
+          — barele scurte de străpungere nu ajung la curgere completă, de aceea rezistența efectivă e
+          plafonată.</div></div>
+        <fieldset>
+          <legend>Tipul de armare</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Sistemul de armare <span class="hint">cum sunt dispuse barele</span></span>
+              <select id="arm_mode"><option value="etrieri">etrieri verticali (α = 90°)</option><option value="inclinate">armătură înclinată / bare ridicate</option><option value="gujoane">gujoane (dornuri cu cap)</option></select></label>
+            <label class="field" id="af_alpha"><span class="lab">Unghiul α <span class="hint">față de planul dalei · 45–90° (min. 30° la un singur rând)</span></span>
+              <input type="number" id="arm_alpha" value="90" min="30" max="90" data-step="5"><span class="hint">°</span></label>
+            <label class="field"><span class="lab">Rezistența armăturii f<sub>yk</sub> <span class="hint">B500 → 500</span></span>
+              <input type="number" id="arm_fyk" value="500" min="220" max="600" data-step="10"><span class="hint">MPa</span></label>
+            <label class="field"><span class="lab">Distanța radială s<sub>r</sub> <span class="hint">între rânduri · ≤ 0,75·d (§9.4.3)</span></span>
+              <input type="number" id="arm_sr" value="150" min="30" max="500" data-step="5"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">Distanța tangențială s<sub>t</sub> <span class="hint">între ramuri · ≤ 1,5·d (A<sub>sw,min</sub>)</span></span>
+              <input type="number" id="arm_st" value="300" min="30" max="800" data-step="10"><span class="hint">mm</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Geometrie și beton (ca la verificare)</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Forma stâlpului</span>
+              <select id="arm_shape"><option value="rect">dreptunghiular c₁ × c₂</option><option value="circ">circular, diametru D</option></select></label>
+            <label class="field" id="af_c1"><span class="lab">Latura c<sub>1</sub></span>
+              <input type="number" id="arm_c1" value="400" min="100" max="2000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field" id="af_c2"><span class="lab">Latura c<sub>2</sub></span>
+              <input type="number" id="arm_c2" value="400" min="100" max="2000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field" id="af_D" style="display:none"><span class="lab">Diametrul D</span>
+              <input type="number" id="arm_D" value="450" min="100" max="2000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">d<sub>y</sub></span>
+              <input type="number" id="arm_dy" value="215" min="50" max="1000" data-step="5"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">d<sub>z</sub></span>
+              <input type="number" id="arm_dz" value="205" min="50" max="1000" data-step="5"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">f<sub>ck</sub> <span class="hint">C25/30 → 25</span></span>
+              <input type="number" id="arm_fck" value="25" min="12" max="90" data-step="5"><span class="hint">MPa</span></label>
+            <label class="field"><span class="lab">γ<sub>C</sub></span>
+              <input type="number" id="arm_gc" value="1.5" min="1" max="2" data-step="0.05"></label>
+            <label class="field"><span class="lab">ρ<sub>ly</sub> <span class="hint">raport (0,008 = 0,8 %)</span></span>
+              <input type="number" id="arm_rly" value="0.008" min="0.0005" max="0.04" data-step="0.001"></label>
+            <label class="field"><span class="lab">ρ<sub>lz</sub></span>
+              <input type="number" id="arm_rlz" value="0.008" min="0.0005" max="0.04" data-step="0.001"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Încărcare</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Forța V<sub>Ed</sub> <span class="hint">reacțiunea de calcul din stâlp</span></span>
+              <input type="number" id="arm_ved" value="1400" min="1" max="20000" data-step="25"><span class="hint">kN</span></label>
+            <label class="field"><span class="lab">Factorul β <span class="hint">1,15 interior · 1,4 margine · 1,5 colț</span></span>
+              <input type="number" id="arm_bfix" value="1.15" min="1" max="2" data-step="0.05"></label>
+          </div>
+        </fieldset>
+        <div class="limit"><div class="lh">Detalierea §9.4.3</div>
+          <p><b>s<sub>r</sub> ≤ 0,75·d</b> · prima distanță de la stâlp <b>0,3·d…0,5·d</b> · minim
+            <b>2 rânduri</b> de etrieri (1 rând la bare ridicate) · ultimul rând la ≤ 1,5·d în interiorul
+            u<sub>out,ef</sub>. La bare înclinate cu un singur rând, ec. 6.52 impune <b>d/s<sub>r</sub> = 0,67</b>.</p>
+          <p><b>Gujoane:</b> §6.4.5(5) — capacitatea sistemelor comerciale (dornuri cu cap) se ia din
+            Agrementul Tehnic European; aplicația le calculează acoperitor ca armătură verticală per ec. 6.52.</p>
+          <span class="cite"><b>SR EN 1992-1-1:2004, §6.4.5(1):</b> „f<sub>ywd,ef</sub> = 250 + 0,25·d ≤ f<sub>ywd</sub>… Dacă se prevede un singur rând de bare înclinate, atunci raportul d/s<sub>r</sub> se ia 0,67".</span>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="UI.armare()">Dimensionează armătura</button>
+          <span class="err" id="arm_err"></span>
+        </div>
+        <div class="result" id="arm_res" aria-live="polite"></div>
+        <img class="normfig" src="figuri/fig-9-10.png" alt="Figura 9.10 din SR EN 1992-1-1: dispunerea armăturilor de străpungere — etrieri și bare ridicate">
+        <span class="figsrc">SR EN 1992-1-1:2004, Figura 9.10 — Armături de străpungere: a) etrieri (s<sub>r</sub> ≤ 0,75d); b) bare ridicate.</span>
+        <img class="normfig" src="figuri/fig-6-22.png" alt="Figura 6.22 din SR EN 1992-1-1: perimetre de calcul u_out pentru stâlpi interiori">
+        <span class="figsrc">SR EN 1992-1-1:2004, Figura 6.22 — Perimetre de calcul u<sub>out</sub> / u<sub>out,ef</sub> dincolo de care nu mai sunt necesare armături. §6.4.5(4).</span>
+      </section>
+
+      <section class="panel card" id="p-radier" role="tabpanel" aria-labelledby="tab-radier" tabindex="-1" hidden>
+        <h2>Străpungerea radierelor și fundațiilor <span class="ref">SR EN 1992-1-1:2004 · §6.4.4(2) + NP 112/2014</span></h2>
+        <p class="intro">La radiere și fundații izolate, presiunea terenului din interiorul conturului
+          <b>ridică</b> placa și reduce forța de străpungere. Perimetrul critic nu e la 2d, ci undeva
+          între stâlp și 2d — aplicația îl <b>iterează</b>.</p>
+        <div class="fx">V<sub>Ed,red</sub> = V<sub>Ed</sub> − ΔV<sub>Ed</sub> <span class="tagn">ec. (6.48)</span></div>
+        <div class="fx">v<sub>Rd</sub> = C<sub>Rd,c</sub>·k·(100·ρ·f<sub>ck</sub>)<sup>1/3</sup>·(2d/a) ≥ v<sub>min</sub>·(2d/a) <span class="tagn">ec. (6.50)</span></div>
+        <div class="aside"><span class="ic">↗</span><div>ΔV<sub>Ed</sub> = presiunea netă pe teren ×
+          aria din interiorul conturului — reacțiunea solului minus greutatea proprie a fundației
+          (§6.4.4(2)). Aproape de stâlp, factorul <b>2d/a</b> ridică rezistența, dar aria mică lasă
+          puțină presiune de scăzut; departe, presiunea scade mult forța dar 2d/a → 1. De aceea raportul
+          v<sub>Ed</sub>/v<sub>Rd</sub> are un <b>maxim interior</b> — perimetrul critic. NP 112/2014
+          §II.8.2(4) confirmă: „din valoarea forței … se poate scădea rezultanta presiunilor pe teren".</div></div>
+        <fieldset>
+          <legend>Stâlpul și radierul</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Forma stâlpului</span>
+              <select id="rad_shape"><option value="rect">dreptunghiular c₁ × c₂</option><option value="circ">circular, diametru D</option></select></label>
+            <label class="field" id="rf_c1"><span class="lab">Latura c<sub>1</sub></span>
+              <input type="number" id="rad_c1" value="600" min="100" max="3000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field" id="rf_c2"><span class="lab">Latura c<sub>2</sub></span>
+              <input type="number" id="rad_c2" value="600" min="100" max="3000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field" id="rf_D" style="display:none"><span class="lab">Diametrul D</span>
+              <input type="number" id="rad_D" value="600" min="100" max="3000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">d<sub>y</sub> <span class="hint">înălțimea utilă a radierului</span></span>
+              <input type="number" id="rad_dy" value="450" min="80" max="2000" data-step="10"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">d<sub>z</sub></span>
+              <input type="number" id="rad_dz" value="450" min="80" max="2000" data-step="10"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">f<sub>ck</sub></span>
+              <input type="number" id="rad_fck" value="25" min="12" max="90" data-step="5"><span class="hint">MPa</span></label>
+            <label class="field"><span class="lab">γ<sub>C</sub></span>
+              <input type="number" id="rad_gc" value="1.5" min="1" max="2" data-step="0.05"></label>
+            <label class="field"><span class="lab">ρ<sub>ly</sub> <span class="hint">raport</span></span>
+              <input type="number" id="rad_rly" value="0.008" min="0.0005" max="0.04" data-step="0.001"></label>
+            <label class="field"><span class="lab">ρ<sub>lz</sub></span>
+              <input type="number" id="rad_rlz" value="0.008" min="0.0005" max="0.04" data-step="0.001"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Încărcare și teren</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Forța axială N<sub>Fd</sub> <span class="hint">din stâlp, SLU</span></span>
+              <input type="number" id="rad_ved" value="2200" min="1" max="30000" data-step="50"><span class="hint">kN</span></label>
+            <label class="field"><span class="lab">Presiunea netă p<sub>net</sub> <span class="hint">reacțiunea solului − greutatea fundației</span></span>
+              <input type="number" id="rad_pnet" value="180" min="0" max="1000" data-step="10"><span class="hint">kPa</span></label>
+            <label class="field"><span class="lab">Factorul β <span class="hint">NP 112: 1,15 central · 1,5 restul</span></span>
+              <input type="number" id="rad_bfix" value="1.15" min="1" max="2" data-step="0.05"></label>
+          </div>
+        </fieldset>
+        <div class="limit"><div class="lh">Metoda și limitele</div>
+          <p><b>p<sub>net</sub></b> se introduce deja <b>net</b> (kPa = kN/m²) — reacțiunea solului
+            minus greutatea proprie a fundației (§6.4.4(2)). Perimetrul critic se caută pe a ∈ (0; 2d]
+            (grilă fină, 2000 pași). Aria interioară: c<sub>1</sub>c<sub>2</sub> + 2(c<sub>1</sub>+c<sub>2</sub>)a + πa².</p>
+          <p>Verdict: dacă raportul max <b>v<sub>Ed</sub>/v<sub>Rd</sub> ≤ 1</b> → trece; altfel → armături
+            (înclinate, min. 3×Φ14/direcție, sau verticale — NP 112 §II.8.2(4), conform §9.4.3).</p>
+          <span class="cite"><b>SR EN 1992-1-1:2004, §6.4.4(2):</b> „V<sub>Ed,red</sub> = V<sub>Ed</sub> − ΔV<sub>Ed</sub> … ΔV<sub>Ed</sub> reacțiunea solului mai puțin greutatea proprie a fundației. V<sub>Rd</sub> = C<sub>Rd,c</sub>·k·(100ρf<sub>ck</sub>)<sup>1/3</sup>·2d/a".</span>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="UI.radier()">Verifică radierul</button>
+          <span class="err" id="rad_err"></span>
+        </div>
+        <div class="result" id="rad_res" aria-live="polite"></div>
+      </section>
+
+      <section class="panel card" id="p-perete" role="tabpanel" aria-labelledby="tab-perete" tabindex="-1" hidden>
+        <h2>Străpungere la capăt de perete <span class="ref">SR EN 1992-1-1:2004 · §6.4.2–6.4.3</span></h2>
+        <p class="intro">Un capăt de perete rezemat pe radier e o <b>arie încărcată alungită</b>
+          (c<sub>1</sub> = grosimea peretelui, c<sub>2</sub> = lungimea capătului). Se verifică la fel
+          ca o arie dreptunghiulară, cu atenție la concentrarea străpungerii la capete.</p>
+        <div class="fx">u<sub>1</sub> = 2·(c<sub>1</sub> + c<sub>2</sub>) + 4π·d <span class="tagn">§6.4.2 · fig. 6.13</span></div>
+        <div class="aside"><span class="ic">△</span><div>Pentru arii <b>foarte alungite</b> (perete lung),
+          străpungerea se concentrează la capete, iar perimetrul real poate fi mai scurt decât cel
+          dreptunghiular complet — deci v<sub>Ed</sub> real poate fi mai mare. EC2 §6.4.3(4)/(5) tratează
+          perimetrul redus u<sub>1</sub>* la stâlpi de margine; pentru arii alungite normativul nu dă un
+          plafon numeric explicit. Aplicația calculează perimetrul dreptunghiular și <b>avertizează la
+          c<sub>2</sub>/c<sub>1</sub> &gt; 4</b> — verificarea locală la capete rămâne a proiectantului.</div></div>
+        <fieldset>
+          <legend>Geometria capătului de perete</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Grosimea peretelui c<sub>1</sub> <span class="hint">latura scurtă a ariei</span></span>
+              <input type="number" id="per_c1" value="250" min="100" max="1000" data-step="25"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">Lungimea capătului c<sub>2</sub> <span class="hint">porțiunea de perete rezemată</span></span>
+              <input type="number" id="per_c2" value="1200" min="200" max="6000" data-step="50"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">d<sub>y</sub></span>
+              <input type="number" id="per_dy" value="240" min="50" max="1500" data-step="5"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">d<sub>z</sub></span>
+              <input type="number" id="per_dz" value="240" min="50" max="1500" data-step="5"><span class="hint">mm</span></label>
+            <label class="field"><span class="lab">f<sub>ck</sub></span>
+              <input type="number" id="per_fck" value="30" min="12" max="90" data-step="5"><span class="hint">MPa</span></label>
+            <label class="field"><span class="lab">γ<sub>C</sub></span>
+              <input type="number" id="per_gc" value="1.5" min="1" max="2" data-step="0.05"></label>
+            <label class="field"><span class="lab">ρ<sub>ly</sub> <span class="hint">raport</span></span>
+              <input type="number" id="per_rly" value="0.010" min="0.0005" max="0.04" data-step="0.001"></label>
+            <label class="field"><span class="lab">ρ<sub>lz</sub></span>
+              <input type="number" id="per_rlz" value="0.010" min="0.0005" max="0.04" data-step="0.001"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Încărcare</legend>
+          <div class="grid">
+            <label class="field"><span class="lab">Forța V<sub>Ed</sub></span>
+              <input type="number" id="per_ved" value="1500" min="1" max="30000" data-step="25"><span class="hint">kN</span></label>
+            <label class="field"><span class="lab">Factorul β <span class="hint">1,4 capăt la margine · 1,15 interior</span></span>
+              <input type="number" id="per_bfix" value="1.4" min="1" max="2" data-step="0.05"></label>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button class="btn" onclick="UI.perete()">Verifică capătul de perete</button>
+          <span class="err" id="per_err"></span>
+        </div>
+        <div class="result" id="per_res" aria-live="polite"></div>
+        <img class="normfig" src="figuri/fig-6-20.png" alt="Figura 6.20 din SR EN 1992-1-1: perimetrul de calcul redus u1* pentru stâlpi marginali și de colț">
+        <span class="figsrc">SR EN 1992-1-1:2004, Figura 6.20 — Perimetrul de calcul redus u<sub>1</sub>* la stâlpi marginali/de colț (referință pentru capete de pereți). §6.4.3(4),(5).</span>
+      </section>
+
+      <section class="panel card" id="p-fig" role="tabpanel" aria-labelledby="tab-fig" tabindex="-1" hidden>
+        <h2>Figurile normativului <span class="ref">SR EN 1992-1-1:2004 · §6.4</span></h2>
+        <p class="intro">Figurile originale din Eurocod 2 pe care se sprijină calculul — autoritatea vizuală, nedesenată de aplicație.</p>
+        <img class="normfig" src="figuri/fig-6-12.png" alt="Figura 6.12 — model pentru verificarea la străpungere la starea limită ultimă">
+        <span class="figsrc">Figura 6.12 — Model pentru verificarea la străpungere la starea limită ultimă (secțiune: θ = 26,6°; plan: A<sub>load</sub>, u<sub>1</sub>, r<sub>cont</sub>). §6.4.1(3).</span>
+        <img class="normfig" src="figuri/fig-6-13.png" alt="Figura 6.13 — tipuri de perimetre de calcul de referință">
+        <span class="figsrc">Figura 6.13 — Tipuri de perimetre de calcul de referință în jurul ariilor încărcate (u₁ la 2d, colțuri rotunjite). §6.4.2(1).</span>
+        <img class="normfig" src="figuri/fig-6-19.png" alt="Figura 6.19 — repartiția eforturilor de forfecare din moment neechilibrat">
+        <span class="figsrc">Figura 6.19 — Repartiția eforturilor de forfecare datorită unui moment neechilibrat (definiția W₁). §6.4.3(3).</span>
+        <img class="normfig" src="figuri/fig-6-20.png" alt="Figura 6.20 — perimetrul de calcul redus u1* pentru stâlpi marginali și de colț">
+        <span class="figsrc">Figura 6.20 — Perimetrul de calcul, de referință redus u<sub>1</sub>* (a — stâlp marginal; b — stâlp de colț). §6.4.3(4),(5).</span>
+        <img class="normfig" src="figuri/fig-6-22.png" alt="Figura 6.22 — perimetre de calcul u_out pentru stâlpi interiori">
+        <span class="figsrc">Figura 6.22 — Perimetre de calcul u<sub>out</sub> / u<sub>out,ef</sub> pentru stâlpi interiori (unde nu mai sunt necesare armături). §6.4.5(4).</span>
+        <img class="normfig" src="figuri/fig-9-10.png" alt="Figura 9.10 — armături de străpungere: etrieri și bare ridicate">
+        <span class="figsrc">Figura 9.10 — Armături de străpungere: a) etrieri (distanța ≤ 0,75d, prima ≤ kd); b) bare ridicate. §9.4.3.</span>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary style="cursor:pointer">Antet raport de calcul · date proiect <span style="font-weight:400;color:var(--ink-3);font-size:.82rem">— apar pe breviarul exportat</span></summary>
+          <div class="grid" style="margin-top:12px">
+            <label class="field"><span class="lab">Proiect / obiectiv</span><input type="text" id="doc_proj"></label>
+            <label class="field"><span class="lab">Beneficiar</span><input type="text" id="doc_ben"></label>
+            <label class="field"><span class="lab">Amplasament</span><input type="text" id="doc_loc"></label>
+            <label class="field"><span class="lab">Indicativ document</span><input type="text" id="doc_no"></label>
+            <label class="field"><span class="lab">Faza</span><input type="text" id="doc_phase"></label>
+            <label class="field"><span class="lab">Revizie</span><input type="text" id="doc_rev"></label>
+            <label class="field"><span class="lab">Întocmit</span><input type="text" id="doc_by"></label>
+            <label class="field"><span class="lab">Verificat</span><input type="text" id="doc_chk"></label>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="verificare">
+        <h2>Verificare automată</h2>
+        <p class="intro">Motorul de calcul e validat la fiecare încărcare a paginii pe cazuri
+          calculate de mână din normativ — vezi <code>research/golden-tests.md</code> din repo.</p>
+        <button class="selftest" id="selftest" type="button" aria-describedby="selftest-details">…</button>
+        <details id="selftest-details" style="margin-top:10px"><summary style="cursor:pointer;font-size:.86rem;color:var(--accent-strong)">Detaliu pe cazuri</summary>
+          <div class="tablewrap"><table id="selftest-table"></table></div>
+        </details>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="shell">
+    <span>Calcule conform SR EN 1992-1-1:2004 (Eurocod 2), §6.4.2–6.4.5, §9.4.3 și §6.2.2, cu companion
+      NP 112/2014 (§II.6.1.1, §II.8.2) pentru radiere și fundații; valorile recomandate CEN pentru
+      C<sub>Rd,c</sub>, v<sub>min</sub>, k<sub>1</sub>, β (de confirmat cu Anexa Națională). Gujoanele
+      comerciale se dimensionează prin Agrement Tehnic European (§6.4.5(5)) — aplicația le tratează
+      acoperitor per ec. 6.52. Rezultat orientativ — verificarea ipotezelor și responsabilitatea
+      proiectării revin inginerului proiectant.</span>
+    <span>Rulează local · fără internet</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="calc-engine">
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOTOR DE CALCUL — PUR. Fără document/window/DOM aici: blocul e extras și
+   rulat în Node de scripts/verifica-golden.mjs. Fiecare formulă poartă
+   comentariu cu citația (normativ + clauză + nr. ecuație).
+   ═══════════════════════════════════════════════════════════════════════════ */
+"use strict";
+/* Verificarea la străpungere a dalelor rezemate pe stâlpi — SR EN 1992-1-1:2004, §6.4.
+   Unități: c1, c2, D, dy, dz [mm] · fck, sigma_cp [MPa] · VEd [kN] · MEd [kNm].
+   Toate formulele provin din canonical/SR-EN-1992-1-1_2004 (vezi research/breviar-tehnic.md). */
+
+/* formatare românească: virgulă zecimală, punct la mii (doar pentru afișare în pași) */
+const F = (x, dec = 3) => {
+  if (!isFinite(x)) return "—";
+  const s = Math.abs(x).toFixed(dec), neg = x < 0 ? "−" : "";
+  const p = s.split("."), ii = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return neg + (p.length > 1 ? ii + "," + p[1] : ii);
+};
+
+const ENGINE = {
+  /* Tabelul 6.1 (EC2 §6.4.3(3)) — k funcție de c1/c2; interpolare liniară între valorile
+     tabelate, plafonat la capete (≤0,5 → 0,45; ≥3,0 → 0,80) — convenție de implementare,
+     breviar-tehnic.md §5. */
+  kTab61(r){
+    const xs = [0.5, 1.0, 2.0, 3.0], ys = [0.45, 0.60, 0.70, 0.80];
+    if (r <= xs[0]) return ys[0];
+    if (r >= xs[3]) return ys[3];
+    for (let i = 0; i < 3; i++)
+      if (r >= xs[i] && r <= xs[i+1])
+        return ys[i] + (r - xs[i]) / (xs[i+1] - xs[i]) * (ys[i+1] - ys[i]);
+    return ys[3];
+  },
+
+  strapungere(inp){
+    const pasi = [], avertismente = [];
+    const rect = inp.shape !== "circ";
+    const dy = +inp.dy, dz = +inp.dz, fck = +inp.fck, gC = +inp.gammaC;
+    const scp = +(inp.sigma_cp || 0), VEd_kN = +inp.VEd, MEd = +(inp.MEd || 0);
+
+    /* Pas 0 — date de intrare */
+    const din = [
+      ["stâlp", rect ? "dreptunghiular, c<sub>1</sub>×c<sub>2</sub> = " + F(inp.c1,0) + "×" + F(inp.c2,0) + " mm"
+                     : "circular, D = " + F(inp.D,0) + " mm"],
+      ["d<sub>y</sub> · d<sub>z</sub>", F(dy,0) + " mm · " + F(dz,0) + " mm"],
+      ["beton", "f<sub>ck</sub> = " + F(fck,0) + " MPa · γ<sub>C</sub> = " + F(gC,2)],
+      ["ρ<sub>ly</sub> · ρ<sub>lz</sub>", F(inp.rho_ly,4) + " · " + F(inp.rho_lz,4)],
+      ["V<sub>Ed</sub>", F(VEd_kN,1) + " kN"],
+    ];
+    if (MEd) din.push(["M<sub>Ed</sub>", F(MEd,1) + " kNm"]);
+    if (scp) din.push(["σ<sub>cp</sub>", F(scp,2) + " MPa"]);
+    pasi.push({ t: "Date de intrare", d: din });
+
+    /* Pas 1 — înălțimea utilă medie                            // EC2 ec. (6.32), §6.4.2(1) */
+    const d = (dy + dz) / 2;
+    pasi.push({ t: "Înălțimea utilă medie a plăcii", ref: "EC2 §6.4.2(1) ec. (6.32)",
+      c: { lhs: "d", lines: ["(d<sub>y</sub> + d<sub>z</sub>)/2",
+           "(" + F(dy,0) + " + " + F(dz,0) + ")/2", "<b>" + F(d,1) + "</b> mm"] },
+      why: "media înălțimilor utile pe cele două direcții de armare — toată verificarea folosește această valoare." });
+    if (d < 120) avertismente.push("d = " + F(d,0) + " mm e neobișnuit de mic pentru o dală pe stâlpi — verifică datele.");
+
+    /* Pas 2 — perimetrele u0 (fața stâlpului) și u1 (la 2d) */
+    let u0, u1;
+    if (rect) {
+      u0 = 2 * (inp.c1 + inp.c2);                             // EC2 §6.4.5(3): u0 = perimetrul stâlpului interior
+      u1 = u0 + 4 * Math.PI * d;                              // EC2 §6.4.2(1) + fig. 6.13 (colțuri rotunjite la 2d)
+      pasi.push({ t: "Perimetrul la fața stâlpului", ref: "EC2 §6.4.5(3)",
+        c: { lhs: "u<sub>0</sub>", lines: ["2·(c<sub>1</sub> + c<sub>2</sub>)",
+             "2·(" + F(inp.c1,0) + " + " + F(inp.c2,0) + ")", "<b>" + F(u0,1) + "</b> mm"] },
+        why: "pe el se verifică zdrobirea bielelor comprimate (v<sub>Rd,max</sub>)." });
+      pasi.push({ t: "Perimetrul de calcul de referință, la 2d", ref: "EC2 §6.4.2(1) · fig. 6.13",
+        c: { lhs: "u<sub>1</sub>", lines: ["2·(c<sub>1</sub> + c<sub>2</sub>) + 4π·d",
+             "2·(" + F(inp.c1,0) + " + " + F(inp.c2,0) + ") + 4π·" + F(d,1), "<b>" + F(u1,1) + "</b> mm"] },
+        why: "laturile stâlpului plus sferturile de cerc de rază 2d de la colțuri — conturul care minimizează lungimea." });
+    } else {
+      u0 = Math.PI * inp.D;                                   // EC2 §6.4.5(3)
+      u1 = Math.PI * (inp.D + 4 * d);                         // EC2 §6.4.2(1) + fig. 6.13
+      pasi.push({ t: "Perimetrul la fața stâlpului", ref: "EC2 §6.4.5(3)",
+        c: { lhs: "u<sub>0</sub>", lines: ["π·D", "π·" + F(inp.D,0), "<b>" + F(u0,1) + "</b> mm"] },
+        why: "pe el se verifică zdrobirea bielelor comprimate (v<sub>Rd,max</sub>)." });
+      pasi.push({ t: "Perimetrul de calcul de referință, la 2d", ref: "EC2 §6.4.2(1) · fig. 6.13",
+        c: { lhs: "u<sub>1</sub>", lines: ["π·(D + 4d)",
+             "π·(" + F(inp.D,0) + " + 4·" + F(d,1) + ")", "<b>" + F(u1,1) + "</b> mm"] },
+        why: "cerc concentric, la 2d de fața stâlpului." });
+    }
+
+    /* Pas 3 — factorul de excentricitate β */
+    let beta;
+    if (inp.betaMode === "fixed") {
+      beta = +inp.betaFixed;                                  // EC2 §6.4.3(6) NOTĂ · fig. 6.21N
+      pasi.push({ t: "Factorul de excentricitate β — valoare recomandată", ref: "EC2 §6.4.3(6) · fig. 6.21N",
+        c: { lhs: "β", lines: ["<b>" + F(beta,2) + "</b>"] },
+        why: "valoarea aproximativă recomandată (1,15 interior · 1,4 margine · 1,5 colț) — valabilă când stabilitatea laterală nu depinde de cadrul dală–stâlpi și deschiderile adiacente nu diferă cu peste 25%." });
+    } else if (MEd === 0) {
+      beta = 1.0;                                             // EC2 ec. (6.39) cu M_Ed = 0
+      pasi.push({ t: "Factorul de excentricitate β — încărcare centrică", ref: "EC2 §6.4.3(3) ec. (6.39)",
+        c: { lhs: "β", lines: ["1 + k·(M<sub>Ed</sub>/V<sub>Ed</sub>)·(u<sub>1</sub>/W<sub>1</sub>)", "1 + 0", "<b>1,00</b>"] },
+        why: "fără moment neechilibrat (M<sub>Ed</sub> = 0) reacțiunea e centrică, deci β = 1." });
+    } else if (rect) {
+      const ratio = inp.c1 / inp.c2;
+      const ktab = ENGINE.kTab61(ratio);                      // EC2 tab. 6.1, §6.4.3(3)
+      const W1 = inp.c1 * inp.c1 / 2 + inp.c1 * inp.c2 + 4 * inp.c2 * d
+               + 16 * d * d + 2 * Math.PI * d * inp.c1;       // EC2 ec. (6.41)
+      beta = 1 + ktab * (MEd / VEd_kN) * (u1 / W1) * 1000;    // EC2 ec. (6.39); M/V [m] → ×1000 [mm]
+      pasi.push({ t: "Coeficientul k din tabelul 6.1", ref: "EC2 §6.4.3(3) · tab. 6.1",
+        c: { lhs: "k", lines: ["f(c<sub>1</sub>/c<sub>2</sub> = " + F(ratio,2) + ")", "<b>" + F(ktab,3) + "</b>"] },
+        why: "depinde de alungirea stâlpului; interpolat liniar între valorile tabelate 0,45 · 0,60 · 0,70 · 0,80." });
+      pasi.push({ t: "Modulul W<sub>1</sub> al perimetrului u<sub>1</sub>", ref: "EC2 §6.4.3(3) ec. (6.41)",
+        c: { lhs: "W<sub>1</sub>", lines: [
+             "c<sub>1</sub>²/2 + c<sub>1</sub>·c<sub>2</sub> + 4·c<sub>2</sub>·d + 16·d² + 2π·d·c<sub>1</sub>",
+             F(inp.c1,0) + "²/2 + " + F(inp.c1,0) + "·" + F(inp.c2,0) + " + 4·" + F(inp.c2,0) + "·" + F(d,1)
+               + " + 16·" + F(d,1) + "² + 2π·" + F(d,1) + "·" + F(inp.c1,0),
+             "<b>" + F(W1,0) + "</b> mm²"] },
+        why: "repartiția eforturilor de forfecare pe perimetru (fig. 6.19); c<sub>1</sub> e latura paralelă cu excentricitatea." });
+      pasi.push({ t: "Factorul de excentricitate β", ref: "EC2 §6.4.3(3) ec. (6.39)",
+        c: { lhs: "β", lines: ["1 + k·(M<sub>Ed</sub>/V<sub>Ed</sub>)·(u<sub>1</sub>/W<sub>1</sub>)",
+             "1 + " + F(ktab,3) + "·(" + F(MEd,1) + "/" + F(VEd_kN,1) + ")·(" + F(u1,1) + "/" + F(W1,0) + ")·10³",
+             "<b>" + F(beta,4) + "</b>"] },
+        why: "mărește efortul mediu pentru partea de moment transmisă dalei prin forfecare neuniformă." });
+    } else {
+      const e = MEd / VEd_kN * 1000;                          // excentricitatea [mm]
+      beta = 1 + 0.6 * Math.PI * e / (inp.D + 4 * d);         // EC2 ec. (6.42) — stâlp circular interior
+      pasi.push({ t: "Factorul de excentricitate β — stâlp circular", ref: "EC2 §6.4.3(3) ec. (6.42)",
+        c: { lhs: "β", lines: ["1 + 0,6π·e/(D + 4d)   cu e = M<sub>Ed</sub>/V<sub>Ed</sub> = " + F(e,2) + " mm",
+             "1 + 0,6π·" + F(e,2) + "/(" + F(inp.D,0) + " + 4·" + F(d,1) + ")",
+             "<b>" + F(beta,4) + "</b>"] },
+        why: "formula dedicată stâlpilor circulari interiori cu reacțiune excentrică." });
+    }
+
+    /* Pas 4 — efortul unitar de străpungere pe u1              // EC2 ec. (6.38), §6.4.3(3) */
+    const VEd = VEd_kN * 1000;                                 // kN → N
+    const v_Ed = beta * VEd / (u1 * d);                        // [MPa]
+    pasi.push({ t: "Efortul unitar de străpungere pe u<sub>1</sub>", ref: "EC2 §6.4.3(3) ec. (6.38)",
+      c: { lhs: "v<sub>Ed</sub>", lines: ["β·V<sub>Ed</sub>/(u<sub>1</sub>·d)",
+           F(beta,3) + "·" + F(VEd_kN,1) + "·10³/(" + F(u1,1) + "·" + F(d,1) + ")",
+           "<b>" + F(v_Ed,3) + "</b> MPa"] },
+      why: "cererea: efortul mediu de forfecare pe secțiunea de calcul de referință." });
+
+    /* Pas 5 — coeficienții k, ρ_l, C_Rd,c                      // EC2 §6.4.4(1) */
+    const kRaw = 1 + Math.sqrt(200 / d);
+    const k = Math.min(kRaw, 2.0);                             // plafon k ≤ 2,0
+    const rhoRaw = Math.sqrt(inp.rho_ly * inp.rho_lz);
+    const rho_l = Math.min(rhoRaw, 0.02);                      // plafon ρ_l ≤ 0,02
+    const CRdc = 0.18 / gC;                                    // EC2 §6.4.4(1) NOTĂ: C_Rd,c = 0,18/γ_C
+    const k1 = 0.1;                                            // EC2 §6.4.4(1) NOTĂ: k1 = 0,1 la străpungere
+    if (rhoRaw > 0.02) avertismente.push("ρ_l = √(ρ_ly·ρ_lz) = " + F(rhoRaw,4) + " depășește plafonul 0,02 — s-a folosit 0,02 (§6.4.4(1)).");
+    pasi.push({ t: "Efectul de scară k", ref: "EC2 §6.4.4(1)",
+      c: { lhs: "k", lines: ["1 + √(200/d) ≤ 2,0",
+           "1 + √(200/" + F(d,1) + ") = " + F(kRaw,4) + (kRaw > 2 ? " → plafonat" : ""),
+           "<b>" + F(k,4) + "</b>"] },
+      why: kRaw > 2 ? "peste plafon — se ia k = 2,0; tipic pentru plăci cu d ≤ 200 mm." : "sub plafonul 2,0 — se folosește ca atare." });
+    pasi.push({ t: "Coeficientul de armare echivalent ρ<sub>l</sub>", ref: "EC2 §6.4.4(1)",
+      c: { lhs: "ρ<sub>l</sub>", lines: ["√(ρ<sub>ly</sub>·ρ<sub>lz</sub>) ≤ 0,02",
+           "√(" + F(inp.rho_ly,4) + "·" + F(inp.rho_lz,4) + ")" + (rhoRaw > 0.02 ? " = " + F(rhoRaw,4) + " → plafonat" : ""),
+           "<b>" + F(rho_l,4) + "</b>"] },
+      why: "media geometrică a armării întinse pe cele două direcții, mediată pe lățimea stâlp + 3d de fiecare parte." });
+    pasi.push({ t: "Coeficientul C<sub>Rd,c</sub>", ref: "EC2 §6.4.4(1) NOTĂ",
+      c: { lhs: "C<sub>Rd,c</sub>", lines: ["0,18/γ<sub>C</sub>", "0,18/" + F(gC,2), "<b>" + F(CRdc,3) + "</b>"] },
+      why: "valoarea recomandată CEN; Anexa Națională poate prevedea altă valoare." });
+
+    /* Pas 6 — rezistența fără armături v_Rd,c                  // EC2 ec. (6.47) + (6.3N) */
+    const vRdcMain = CRdc * k * Math.cbrt(100 * rho_l * fck) + k1 * scp;   // EC2 ec. (6.47)
+    const vmin = 0.035 * Math.pow(k, 1.5) * Math.sqrt(fck);                // EC2 ec. (6.3N), §6.2.2(1) NOTĂ
+    const vRdc = Math.max(vRdcMain, vmin + k1 * scp);
+    pasi.push({ t: "Rezistența la străpungere fără armături", ref: "EC2 §6.4.4(1) ec. (6.47)",
+      c: { lhs: "v<sub>Rd,c</sub>", lines: [
+           "C<sub>Rd,c</sub>·k·(100·ρ<sub>l</sub>·f<sub>ck</sub>)<sup>1/3</sup> + k<sub>1</sub>·σ<sub>cp</sub>",
+           F(CRdc,3) + "·" + F(k,3) + "·(100·" + F(rho_l,4) + "·" + F(fck,0) + ")<sup>1/3</sup>" + (scp ? " + 0,1·" + F(scp,2) : ""),
+           "<b>" + F(vRdcMain,4) + "</b> MPa"] },
+      why: "capacitatea betonului armat de a prelua străpungerea fără armături transversale." });
+    pasi.push({ t: "Pragul inferior v<sub>min</sub>", ref: "EC2 §6.2.2(1) ec. (6.3N)",
+      c: { lhs: "v<sub>min</sub>", lines: ["0,035·k<sup>3/2</sup>·√f<sub>ck</sub>",
+           "0,035·" + F(k,3) + "<sup>3/2</sup>·√" + F(fck,0),
+           "<b>" + F(vmin,4) + "</b> MPa" + (scp ? " (+ k<sub>1</sub>·σ<sub>cp</sub>)" : "")] },
+      why: vRdcMain >= vmin + k1 * scp
+        ? "formula principală guvernează: v_Rd,c = " + F(vRdc,4) + " MPa."
+        : "pragul minim guvernează — armarea e prea mică pentru a activa formula principală: v_Rd,c = " + F(vRdc,4) + " MPa." });
+
+    /* Pas 7 — rezistența maximă v_Rd,max                       // EC2 §6.4.5(3) NOTĂ + ec. (6.6N) */
+    const fcd = fck / gC;
+    const nu = 0.6 * (1 - fck / 250);                          // EC2 ec. (6.6N), §6.2.2(6) NOTĂ
+    const vRdmax = 0.5 * nu * fcd;                             // EC2 §6.4.5(3) NOTĂ
+    pasi.push({ t: "Rezistența maximă (zdrobirea bielelor)", ref: "EC2 §6.4.5(3) NOTĂ + ec. (6.6N)",
+      c: { lhs: "v<sub>Rd,max</sub>", lines: [
+           "0,5·ν·f<sub>cd</sub>   cu ν = 0,6·(1 − f<sub>ck</sub>/250) = " + F(nu,3) + " · f<sub>cd</sub> = " + F(fcd,2) + " MPa",
+           "0,5·" + F(nu,3) + "·" + F(fcd,2),
+           "<b>" + F(vRdmax,3) + "</b> MPa"] },
+      why: "plafonul absolut — limita de zdrobire a bielelor comprimate de lângă stâlp." });
+
+    /* Pas 8 — efortul la fața stâlpului                        // EC2 ec. (6.53), §6.4.5(3) */
+    const v_Ed0 = beta * VEd / (u0 * d);
+    pasi.push({ t: "Verificarea la fața stâlpului", ref: "EC2 §6.4.5(3) ec. (6.53)",
+      c: { lhs: "v<sub>Ed,0</sub>", lines: ["β·V<sub>Ed</sub>/(u<sub>0</sub>·d)",
+           F(beta,3) + "·" + F(VEd_kN,1) + "·10³/(" + F(u0,1) + "·" + F(d,1) + ")",
+           "<b>" + F(v_Ed0,3) + "</b> MPa " + (v_Ed0 <= vRdmax ? "≤" : "&gt;") + " v<sub>Rd,max</sub> = " + F(vRdmax,3) + " MPa"] },
+      why: v_Ed0 <= vRdmax ? "bielele comprimate de la fața stâlpului nu se zdrobesc."
+                           : "bielele comprimate cedează — armăturile de străpungere NU rezolvă; se mărește placa sau stâlpul." });
+
+    /* Pas 9 — verdictul                                        // EC2 §6.4.3(2) */
+    let verdict;
+    if (v_Ed0 > vRdmax) verdict = "zdrobire";
+    else if (v_Ed <= vRdc) verdict = "trece";
+    else verdict = "armaturi";
+    pasi.push({ t: "Verdict", ref: "EC2 §6.4.3(2)",
+      f: verdict === "trece"
+        ? "v<sub>Ed</sub> = " + F(v_Ed,3) + " MPa ≤ v<sub>Rd,c</sub> = " + F(vRdc,3) + " MPa → <b>nu sunt necesare armături de străpungere</b>."
+        : verdict === "armaturi"
+        ? "v<sub>Rd,c</sub> = " + F(vRdc,3) + " MPa &lt; v<sub>Ed</sub> = " + F(v_Ed,3) + " MPa, iar v<sub>Ed,0</sub> ≤ v<sub>Rd,max</sub> → <b>sunt necesare armături de străpungere</b> (dimensionare conform §6.4.5, ec. 6.52)."
+        : "v<sub>Ed,0</sub> = " + F(v_Ed0,3) + " MPa &gt; v<sub>Rd,max</sub> = " + F(vRdmax,3) + " MPa → <b>secțiunea NU trece</b> — mărește grosimea plăcii, stâlpul sau clasa betonului.",
+      why: "criteriile (a), (b), (c) din §6.4.3(2), aplicate în ordine." });
+
+    /* Pas 10 — informativ: conturul de la care nu mai trebuie armături  // EC2 ec. (6.54) */
+    const u_out = beta * VEd / (vRdc * d);
+    if (verdict === "armaturi") {
+      pasi.push({ t: "Perimetrul de la care nu mai trebuie armături (informativ)", ref: "EC2 §6.4.5(4) ec. (6.54)",
+        c: { lhs: "u<sub>out,ef</sub>", lines: ["β·V<sub>Ed</sub>/(v<sub>Rd,c</sub>·d)",
+             F(beta,3) + "·" + F(VEd_kN,1) + "·10³/(" + F(vRdc,3) + "·" + F(d,1) + ")",
+             "<b>" + F(u_out,0) + "</b> mm"] },
+        why: "ultimul rând de armături se așază la cel mult k·d = 1,5·d în interiorul acestui contur (fig. 6.22)." });
+    }
+
+    /* avertismente de domeniu (breviar §6) */
+    if (fck > 50) avertismente.push("f_ck = " + F(fck,0) + " MPa — beton de înaltă rezistență; EC2 cere verificări suplimentare peste C50/60.");
+    if (scp > 0.2 * fcd) avertismente.push("σ_cp = " + F(scp,2) + " MPa depășește 0,2·f_cd = " + F(0.2*fcd,2) + " MPa — verifică precomprimarea.");
+
+    return { value: vRdc, unit: "MPa", verdict, pasi, avertismente,
+      intermediari: { d, u0, u1, beta, k, rho_l, CRdc, v_Ed, v_Ed0, vRdc, vmin, vRdmax, fcd, nu, u_out } };
+  },
+
+  /* ── Helper pur: verificarea de bază (fără pași), refolosit de armare/perete.
+     Întoarce mărimile numerice; unități ca la strapungere. ─────────────────── */
+  _bazaPunch(inp){
+    const rect = inp.shape !== "circ";
+    const dy = +inp.dy, dz = +inp.dz, fck = +inp.fck, gC = +inp.gammaC;
+    const scp = +(inp.sigma_cp || 0), VEd_kN = +inp.VEd, beta = +inp.betaFixed;
+    const d = (dy + dz) / 2;
+    let u0, u1;
+    if (rect){ u0 = 2*(inp.c1 + inp.c2); u1 = u0 + 4*Math.PI*d; }          // EC2 §6.4.2(1), §6.4.5(3)
+    else { u0 = Math.PI*inp.D; u1 = Math.PI*(inp.D + 4*d); }
+    const VEd = VEd_kN * 1000;
+    const kRaw = 1 + Math.sqrt(200/d), k = Math.min(kRaw, 2.0);           // EC2 §6.4.4(1)
+    const rho_l = Math.min(Math.sqrt(inp.rho_ly*inp.rho_lz), 0.02);
+    const CRdc = 0.18/gC, k1 = 0.1;
+    const vRdcMain = CRdc*k*Math.cbrt(100*rho_l*fck) + k1*scp;            // EC2 ec. (6.47)
+    const vmin = 0.035*Math.pow(k,1.5)*Math.sqrt(fck);                    // EC2 ec. (6.3N)
+    const vRdc = Math.max(vRdcMain, vmin + k1*scp);
+    const v_Ed = beta*VEd/(u1*d), v_Ed0 = beta*VEd/(u0*d);               // EC2 ec. (6.38), (6.53)
+    const fcd = fck/gC, nu = 0.6*(1 - fck/250), vRdmax = 0.5*nu*fcd;     // EC2 §6.4.5(3), ec. (6.6N)
+    return { rect, d, u0, u1, VEd_kN, beta, k, rho_l, CRdc, vRdc, vmin, v_Ed, v_Ed0, fcd, nu, vRdmax, fck, gC };
+  },
+
+  /* ── Dimensionarea armăturilor de străpungere ─ EC2 §6.4.5(1) ec. (6.52) + §9.4.3 ── */
+  armare(inp){
+    const pasi = [], avertismente = [];
+    const b = ENGINE._bazaPunch(inp);
+    const d = b.d, mode = inp.mode || "etrieri";
+    const fyk = +inp.fyk, sr = +inp.sr, st = +inp.st;
+    /* etrieri & gujoane: α = 90° (gujoanele tratate acoperitor ca armătură verticală, §6.4.5(5));
+       bare înclinate: α din intrare (uzual 45°), un singur rând → d/sr = 0,67 (ec. 6.52). */
+    const inclinate = mode === "inclinate";
+    const alphaDeg = inclinate ? +inp.alpha : 90;
+    const sina = Math.sin(alphaDeg*Math.PI/180), cosa = Math.cos(alphaDeg*Math.PI/180);
+    const dsr = inclinate ? 0.67 : d/sr;                                  // EC2 ec. (6.52)
+    const fywd = fyk/1.15;                                                // f_ywd = f_yk/γ_S (γ_S=1,15)
+    const fywd_ef = Math.min(250 + 0.25*d, fywd);                        // EC2 ec. (6.52)
+
+    pasi.push({ t: "Date de intrare", d: [
+      ["sistem", mode==="etrieri" ? "etrieri verticali (α=90°)" : inclinate ? "armătură înclinată / bare ridicate (α="+F(alphaDeg,0)+"°)" : "gujoane (tratate ca armătură verticală, §6.4.5(5))"],
+      ["f<sub>yk</sub> · s<sub>r</sub> · s<sub>t</sub>", F(fyk,0)+" MPa · "+F(sr,0)+" mm · "+F(st,0)+" mm"],
+      ["V<sub>Ed</sub> · β", F(b.VEd_kN,1)+" kN · "+F(b.beta,2)] ] });
+
+    pasi.push({ t: "Verificarea de bază (rezumat)", ref: "EC2 §6.4.3–6.4.5",
+      c: { lhs: "v<sub>Ed</sub>", lines: [
+        "β·V<sub>Ed</sub>/(u<sub>1</sub>·d) = <b>"+F(b.v_Ed,3)+"</b> MPa · v<sub>Rd,c</sub> = "+F(b.vRdc,3)+" MPa · v<sub>Rd,max</sub> = "+F(b.vRdmax,3)+" MPa"] },
+      why: b.v_Ed0 > b.vRdmax
+        ? "ATENȚIE: v<sub>Ed,0</sub> = "+F(b.v_Ed0,3)+" MPa &gt; v<sub>Rd,max</sub> — bielele se zdrobesc la fața stâlpului; armătura NU rezolvă, se mărește secțiunea. A<sub>sw</sub> se dă doar informativ."
+        : (b.v_Ed <= b.vRdc ? "v<sub>Ed</sub> ≤ v<sub>Rd,c</sub> — de fapt NU sunt necesare armături; calculul de mai jos e informativ."
+                            : "v<sub>Ed</sub> &gt; v<sub>Rd,c</sub> și bielele nu se zdrobesc — se dimensionează armătura.") });
+    if (b.v_Ed0 > b.vRdmax) avertismente.push("v_Ed,0 = "+F(b.v_Ed0,3)+" MPa depășește v_Rd,max = "+F(b.vRdmax,3)+" MPa — zdrobirea bielelor; armătura de străpungere nu ajută, mărește placa/stâlpul.");
+    if (b.v_Ed <= b.vRdc) avertismente.push("v_Ed = "+F(b.v_Ed,3)+" ≤ v_Rd,c = "+F(b.vRdc,3)+" MPa — armăturile de străpungere nu sunt de fapt necesare (rezultat informativ).");
+    if (mode === "gujoane") avertismente.push("Gujoane: capacitatea reală (ancoraj cu cap) e guvernată de Agrementul Tehnic European al producătorului — §6.4.5(5). Valoarea de aici (per ec. 6.52, armătură verticală) e o limită inferioară acoperitoare; confruntă cu fișa ETA.");
+
+    pasi.push({ t: "Rezistența efectivă a armăturii f<sub>ywd,ef</sub>", ref: "EC2 §6.4.5(1) ec. (6.52)",
+      c: { lhs: "f<sub>ywd,ef</sub>", lines: ["min(250 + 0,25·d ; f<sub>ywd</sub> = f<sub>yk</sub>/1,15)",
+           "min(250 + 0,25·"+F(d,1)+" ; "+F(fywd,1)+")", "<b>"+F(fywd_ef,1)+"</b> MPa"] },
+      why: fywd_ef < fywd ? "guvernează 250 + 0,25·d — barele scurte de străpungere nu ating curgerea completă." : "guvernează f<sub>ywd</sub> = f<sub>yk</sub>/1,15." });
+
+    /* A_sw necesară pe un rând — inversarea ec. 6.52 impunând v_Rd,cs ≥ v_Ed */
+    const Asw_nec = (b.v_Ed - 0.75*b.vRdc) * b.u1 * d / (1.5 * dsr * fywd_ef * sina);
+    pasi.push({ t: "Aria de armătură necesară pe un rând A<sub>sw</sub>", ref: "EC2 §6.4.5(1) ec. (6.52)",
+      c: { lhs: "A<sub>sw</sub>", lines: [
+        "(v<sub>Ed</sub> − 0,75·v<sub>Rd,c</sub>)·u<sub>1</sub>·d / (1,5·(d/s<sub>r</sub>)·f<sub>ywd,ef</sub>·sinα)",
+        "("+F(b.v_Ed,3)+" − 0,75·"+F(b.vRdc,3)+")·"+F(b.u1,1)+"·"+F(d,1)+" / (1,5·"+F(dsr,3)+"·"+F(fywd_ef,1)+"·"+F(sina,3)+")",
+        "<b>"+F(Asw_nec,0)+"</b> mm²"] },
+      why: inclinate ? "un singur rând de bare înclinate → d/s<sub>r</sub> = 0,67 (ec. 6.52); alege diametrul și numărul de bare ridicate."
+                     : "aria pe un rând periferic; împarte pe numărul de ramuri ca să alegi diametrul." });
+
+    /* A_sw,min pe ramură — ec. 9.11 */
+    const Asw_min = 0.08*Math.sqrt(b.fck)/fyk * sr*st / (1.5*sina + cosa);
+    pasi.push({ t: "Aria minimă a unei ramuri A<sub>sw,min</sub>", ref: "EC2 §9.4.3(2) ec. (9.11)",
+      c: { lhs: "A<sub>sw,min</sub>", lines: [
+        "0,08·√f<sub>ck</sub>/f<sub>yk</sub> · s<sub>r</sub>·s<sub>t</sub> / (1,5·sinα + cosα)",
+        "0,08·√"+F(b.fck,0)+"/"+F(fyk,0)+" · "+F(sr,0)+"·"+F(st,0)+" / (1,5·"+F(sina,3)+" + "+F(cosa,3)+")",
+        "<b>"+F(Asw_min,1)+"</b> mm²"] },
+      why: "pragul de armare minim pe ramură; A<sub>sw</sub> ales pe ramură trebuie să-l depășească." });
+
+    /* u_out,ef — ec. 6.54 + poziția ultimului rând */
+    const u_out = b.beta * b.VEd_kN*1000 / (b.vRdc * d);
+    const r_out = b.rect ? (u_out - 2*(inp.c1 + inp.c2))/(2*Math.PI) : (u_out/Math.PI - inp.D)/2;
+    pasi.push({ t: "Perimetrul exterior u<sub>out,ef</sub> și întinderea armării", ref: "EC2 §6.4.5(4) ec. (6.54)",
+      c: { lhs: "u<sub>out,ef</sub>", lines: ["β·V<sub>Ed</sub>/(v<sub>Rd,c</sub>·d)",
+           F(b.beta,3)+"·"+F(b.VEd_kN,1)+"·10³/("+F(b.vRdc,3)+"·"+F(d,1)+")",
+           "<b>"+F(u_out,0)+"</b> mm  →  contur la r ≈ "+F(r_out,0)+" mm de fața stâlpului"] },
+      why: "armăturile se dispun între stâlp și acest contur; ultimul rând la ≤ 1,5·d = "+F(1.5*d,0)+" mm în interiorul lui (fig. 6.22). Prima distanță de la stâlp: 0,3·d…0,5·d = "+F(0.3*d,0)+"…"+F(0.5*d,0)+" mm; s<sub>r</sub> ≤ 0,75·d = "+F(0.75*d,0)+" mm (§9.4.3)." });
+    if (sr > 0.75*d) avertismente.push("s_r = "+F(sr,0)+" mm depășește 0,75·d = "+F(0.75*d,0)+" mm (§9.4.3(1)) — micșorează distanța radială.");
+
+    const verdict = b.v_Ed0 > b.vRdmax ? "zdrobire" : (b.v_Ed <= b.vRdc ? "trece" : "armaturi");
+    return { value: Asw_nec, unit: "mm²", verdict, pasi, avertismente,
+      intermediari: { d, vRdc: b.vRdc, v_Ed: b.v_Ed, v_Ed0: b.v_Ed0, vRdmax: b.vRdmax, u1: b.u1,
+        fywd, fywd_ef, dsr, sina, Asw_nec, Asw_min, u_out } };
+  },
+
+  /* ── Radiere și fundații izolate ─ EC2 §6.4.4(2) ec. (6.48–6.50) + NP 112 §II.8.2(4) ── */
+  radier(inp){
+    const pasi = [], avertismente = [];
+    const rect = inp.shape !== "circ";
+    const dy = +inp.dy, dz = +inp.dz, fck = +inp.fck, gC = +inp.gammaC;
+    const VEd_kN = +inp.VEd, beta = +inp.betaFixed, p_kPa = +inp.p_net;
+    const d = (dy + dz) / 2;
+    const p_net = p_kPa / 1000;                                            // kPa (kN/m²) → N/mm²
+    const kRaw = 1 + Math.sqrt(200/d), k = Math.min(kRaw, 2.0);
+    const rho_l = Math.min(Math.sqrt(inp.rho_ly*inp.rho_lz), 0.02);
+    const CRdc = 0.18/gC;
+    const base = CRdc*k*Math.cbrt(100*rho_l*fck);                          // EC2 ec. (6.50) fără 2d/a
+    const vmin = 0.035*Math.pow(k,1.5)*Math.sqrt(fck);
+    const vRdc_base = Math.max(base, vmin);
+    const c1 = +inp.c1, c2 = +inp.c2, D = +inp.D;
+    const u_of = a => rect ? 2*(c1+c2) + 2*Math.PI*a : Math.PI*(D + 2*a);
+    const area_of = a => rect ? (c1*c2 + (c1+c2)*2*a + Math.PI*a*a)
+                              : (Math.PI*D*D/4 + Math.PI*D*a + Math.PI*a*a);   // cerc: arie + inel
+    const VEd = VEd_kN*1000;
+
+    pasi.push({ t: "Date de intrare", d: [
+      ["stâlp", rect ? "dreptunghiular "+F(c1,0)+"×"+F(c2,0)+" mm" : "circular D = "+F(D,0)+" mm"],
+      ["radier", "d = "+F(d,1)+" mm · f<sub>ck</sub> = "+F(fck,0)+" MPa · ρ<sub>l</sub> = "+F(rho_l,4)],
+      ["N<sub>Fd</sub> · β · p<sub>net</sub>", F(VEd_kN,1)+" kN · "+F(beta,2)+" · "+F(p_kPa,1)+" kPa"] ] });
+    pasi.push({ t: "Rezistența de bază (fără sporul 2d/a)", ref: "EC2 §6.4.4(1) ec. (6.47/6.50)",
+      c: { lhs: "v<sub>Rd,c</sub>", lines: ["max( C<sub>Rd,c</sub>·k·(100·ρ<sub>l</sub>·f<sub>ck</sub>)<sup>1/3</sup> ; v<sub>min</sub> )",
+           "max( "+F(base,4)+" ; "+F(vmin,4)+" )", "<b>"+F(vRdc_base,4)+"</b> MPa"] },
+      why: "capacitatea betonului; la fundații se multiplică cu 2d/a pe fiecare perimetru (ec. 6.50)." });
+
+    /* iterare perimetru critic — grilă fină N=2000 pași (determinist, ca în golden) */
+    const N = 2000, amax = 2*d;
+    let best = null;
+    for (let i = 1; i <= N; i++){
+      const a = amax*i/N;
+      const A = area_of(a), dV = p_net*A, Vred = VEd - dV, u = u_of(a);
+      const ve = beta*Vred/(u*d), vr = vRdc_base*(2*d/a), ratio = ve/vr;
+      if (!best || ratio > best.ratio) best = { a, A, dV, Vred, u, ve, vr, ratio };
+    }
+    const B = best;
+    pasi.push({ t: "Perimetrul critic (iterat pe a ∈ (0; 2d])", ref: "EC2 §6.4.2(2) · §6.4.4(2)",
+      c: { lhs: "a<sub>crit</sub>", lines: ["distanța de la fața stâlpului la perimetrul cel mai defavorabil",
+           "<b>"+F(B.a,1)+"</b> mm   (2d = "+F(2*d,0)+" mm)"] },
+      why: "s-a scanat a pe o grilă fină și s-a reținut perimetrul cu raportul v<sub>Ed</sub>/v<sub>Rd</sub> maxim — de regulă interior, nu la 2d." });
+    pasi.push({ t: "Deducerea reacțiunii terenului ΔV<sub>Ed</sub>", ref: "EC2 §6.4.4(2) ec. (6.48)",
+      c: { lhs: "V<sub>Ed,red</sub>", lines: [
+           "V<sub>Ed</sub> − p<sub>net</sub>·A(a)   cu A(a) = "+F(B.A,0)+" mm²",
+           F(VEd_kN,1)+" − "+F(p_kPa,1)+"·10<sup>−3</sup>·"+F(B.A,0)+"·10<sup>−3</sup> = "+F(VEd_kN,1)+" − "+F(B.dV/1000,1),
+           "<b>"+F(B.Vred/1000,1)+"</b> kN"] },
+      why: "presiunea terenului din interiorul conturului ridică placa și scade forța de străpungere (NP 112 §II.8.2(4): „se poate scădea rezultanta presiunilor pe teren”)." });
+    pasi.push({ t: "Efortul de străpungere pe perimetrul critic", ref: "EC2 §6.4.4(2) ec. (6.49)",
+      c: { lhs: "v<sub>Ed</sub>", lines: ["β·V<sub>Ed,red</sub>/(u·d)   cu u = "+F(B.u,0)+" mm",
+           F(beta,3)+"·"+F(B.Vred/1000,1)+"·10³/("+F(B.u,0)+"·"+F(d,1)+")", "<b>"+F(B.ve,4)+"</b> MPa"] },
+      why: "cererea pe conturul critic, cu forța deja redusă." });
+    pasi.push({ t: "Rezistența sporită cu 2d/a", ref: "EC2 §6.4.4(2) ec. (6.50)",
+      c: { lhs: "v<sub>Rd</sub>", lines: ["v<sub>Rd,c</sub>·(2d/a)",
+           F(vRdc_base,4)+"·(2·"+F(d,1)+"/"+F(B.a,1)+") = "+F(vRdc_base,4)+"·"+F(2*d/B.a,3),
+           "<b>"+F(B.vr,4)+"</b> MPa"] },
+      why: "aproape de stâlp sporul 2d/a crește rezistența; el compensează perimetrul mai scurt." });
+
+    const verdict = B.ratio > 1 ? "armaturi" : "trece";
+    pasi.push({ t: "Verdict", ref: "EC2 §6.4.4(2) · NP 112 §II.8.2(4)",
+      f: verdict === "trece"
+        ? "v<sub>Ed</sub> = "+F(B.ve,3)+" MPa ≤ v<sub>Rd</sub> = "+F(B.vr,3)+" MPa (raport "+F(B.ratio,3)+") → <b>trece fără armături de străpungere</b>."
+        : "v<sub>Ed</sub> = "+F(B.ve,3)+" MPa &gt; v<sub>Rd</sub> = "+F(B.vr,3)+" MPa (raport "+F(B.ratio,3)+") → <b>necesită armături</b> (înclinate, min. 3×Φ14/direcție, sau verticale — NP 112 §II.8.2(4), conform §9.4.3).",
+      why: "verificarea pe perimetrul critic, cu forța redusă de presiunea terenului." });
+    if (verdict === "armaturi") avertismente.push("Necesită armături transversale — vezi panoul „Armare de străpungere” (dispunere §9.4.3; NP 112: minim 3×Φ14/direcție la bare înclinate).");
+    if (p_kPa === 0) avertismente.push("p_net = 0 — nu se deduce nicio reacțiune a terenului; e echivalent cu o dală pe stâlpi, nu cu un radier.");
+
+    return { value: B.ratio, unit: "", verdict, pasi, avertismente,
+      intermediari: { d, k, vRdc_base, a_crit: B.a, u_crit: B.u, dV: B.dV/1000, VEd_red: B.Vred/1000,
+        vEd: B.ve, vRd: B.vr, ratio: B.ratio } };
+  },
+
+  /* ── Capăt de perete: arie încărcată alungită ─ EC2 §6.4.2–6.4.3 ── */
+  perete(inp){
+    /* reutilizează strapungere cu shape rect și β fix; adaugă avertismentul de arie alungită */
+    const r = ENGINE.strapungere({ ...inp, shape: "rect", betaMode: "fixed", MEd: 0 });
+    const c1 = +inp.c1, c2 = +inp.c2, ratio = c2 / c1;
+    const alungit = ratio > 4;
+    r.intermediari.alungit = alungit;
+    r.intermediari.c2c1 = ratio;
+    r.pasi.splice(1, 0, { t: "Arie încărcată alungită (capăt de perete)", ref: "EC2 §6.4.2 · §6.4.3",
+      f: "c<sub>2</sub>/c<sub>1</sub> = "+F(c2,0)+"/"+F(c1,0)+" = <b>"+F(ratio,2)+"</b>"
+        + (alungit ? " &gt; 4 → arie alungită: verifică local la capetele peretelui (perimetrul real poate fi mai scurt)." : " ≤ 4 → tratare ca arie dreptunghiulară obișnuită."),
+      why: alungit ? "la arii foarte alungite străpungerea se concentrează la capete; EC2 nu dă un plafon numeric explicit de perimetru — verificarea locală rămâne a proiectantului."
+                   : "raportul e moderat — perimetrul dreptunghiular complet e acoperitor." });
+    if (alungit) r.avertismente.unshift("Arie alungită (c₂/c₁ = "+F(ratio,1)+" > 4): perimetrul dreptunghiular complet poate supraestima u₁; străpungerea se concentrează la capete. Verifică local la capetele peretelui (§6.4.3(4), literatura EC2).");
+    return r;
+  },
+};
+
+/* Cazurile calculate de mână din research/golden-tests.md — rulate la fiecare încărcare. */
+const GOLDEN_TESTS = [
+  { name: "Caz 1 — validare exemplu wiki: C30/37, d=200, ρ=1%",
+    ref: "golden-tests.md §1 · SR EN 1992-1-1 §6.4.4 (reper interpretiv)",
+    fn: "strapungere",
+    in: { shape:"rect", c1:300, c2:300, D:null, dy:200, dz:200, fck:30, gammaC:1.5,
+          rho_ly:0.01, rho_lz:0.01, sigma_cp:0, VEd:1000, MEd:0, betaMode:"fixed", betaFixed:1.0 },
+    out: { value:0.745736, "intermediari.d":200, "intermediari.k":2.0, "intermediari.u1":3713.274123,
+           "intermediari.v_Ed":1.346521, "intermediari.vmin":0.542218, "intermediari.vRdmax":5.28,
+           verdict:"armaturi" },
+    tol: 1e-4 },
+  { name: "Caz 2 — nominal: C25/30, stâlp 400×400, β=1,15",
+    ref: "golden-tests.md §2 · §6.4.4 + §6.4.3(6)",
+    fn: "strapungere",
+    in: { shape:"rect", c1:400, c2:400, D:null, dy:215, dz:205, fck:25, gammaC:1.5,
+          rho_ly:0.008, rho_lz:0.008, sigma_cp:0, VEd:900, MEd:0, betaMode:"fixed", betaFixed:1.15 },
+    out: { value:0.643610, "intermediari.d":210, "intermediari.k":1.975900, "intermediari.u1":4238.937829,
+           "intermediari.v_Ed":1.162690, "intermediari.vRdmax":4.5, verdict:"armaturi" },
+    tol: 1e-4 },
+  { name: "Caz 3 — stâlp circular D=450, β calculat (ec. 6.42)",
+    ref: "golden-tests.md §3 · §6.4.3(3) ec. 6.42 + §6.4.4",
+    fn: "strapungere",
+    in: { shape:"circ", c1:null, c2:null, D:450, dy:230, dz:230, fck:30, gammaC:1.5,
+          rho_ly:0.012, rho_lz:0.010, sigma_cp:0, VEd:1200, MEd:80, betaMode:"calc" },
+    out: { value:0.742801, "intermediari.d":230, "intermediari.beta":1.091725, "intermediari.u1":4303.981935,
+           "intermediari.v_Ed":1.323416, verdict:"armaturi" },
+    tol: 1e-4 },
+  { name: "Caz 4 — stâlp 300×500, β calculat (ec. 6.39 + 6.41 + tab. 6.1)",
+    ref: "golden-tests.md §4 · §6.4.3(3) ec. 6.39/6.41 + tab. 6.1",
+    fn: "strapungere",
+    in: { shape:"rect", c1:300, c2:500, D:null, dy:210, dz:210, fck:25, gammaC:1.5,
+          rho_ly:0.006, rho_lz:0.006, sigma_cp:0, VEd:1100, MEd:150, betaMode:"calc" },
+    out: { value:0.584759, "intermediari.beta":1.161647, "intermediari.v_Ed":1.435458,
+           "intermediari.vRdmax":4.5, verdict:"armaturi" },
+    tol: 1e-4 },
+  { name: "Caz 5 — trece fără armături (ramura v_Ed ≤ v_Rd,c)",
+    ref: "golden-tests.md §5 · §6.4.3(2b)",
+    fn: "strapungere",
+    in: { shape:"rect", c1:500, c2:500, D:null, dy:310, dz:310, fck:30, gammaC:1.5,
+          rho_ly:0.015, rho_lz:0.015, sigma_cp:0, VEd:550, MEd:0, betaMode:"fixed", betaFixed:1.15 },
+    out: { value:0.769663, "intermediari.d":310, "intermediari.k":1.803219, "intermediari.v_Ed":0.346077,
+           verdict:"trece" },
+    tol: 1e-4 },
+  { name: "Caz 6 — ARMARE etrieri verticali (ec. 6.52, α=90°)",
+    ref: "golden-tests.md §6 · §6.4.5 ec. 6.52 + §9.4.3 ec. 9.11",
+    fn: "armare",
+    in: { shape:"rect", c1:400, c2:400, D:null, dy:215, dz:205, fck:25, gammaC:1.5,
+          rho_ly:0.008, rho_lz:0.008, sigma_cp:0, VEd:1400, betaFixed:1.15,
+          mode:"etrieri", fyk:500, sr:150, st:300, alpha:90 },
+    out: { value:1858.0162, "intermediari.d":210, "intermediari.vRdc":0.643610, "intermediari.v_Ed":1.808629,
+           "intermediari.fywd_ef":302.5, "intermediari.Asw_min":24.0, "intermediari.u_out":11911.972792 },
+    tol: 1e-4 },
+  { name: "Caz 7 — ARMĂTURĂ ÎNCLINATĂ single row (d/sr=0,67, α=45°)",
+    ref: "golden-tests.md §7 · §6.4.5 ec. 6.52",
+    fn: "armare",
+    in: { shape:"rect", c1:400, c2:400, D:null, dy:215, dz:205, fck:25, gammaC:1.5,
+          rho_ly:0.008, rho_lz:0.008, sigma_cp:0, VEd:1400, betaFixed:1.15,
+          mode:"inclinate", fyk:500, sr:150, st:300, alpha:45 },
+    out: { value:5490.5738, "intermediari.dsr":0.67, "intermediari.sina":0.707107, "intermediari.fywd_ef":302.5 },
+    tol: 1e-4 },
+  { name: "Caz 8 — RADIER deducere presiune teren, iterare a<2d (ec. 6.48/6.50)",
+    ref: "golden-tests.md §8 · §6.4.4(2) + NP 112 §II.8.2(4)",
+    fn: "radier",
+    in: { shape:"rect", c1:600, c2:600, D:null, dy:450, dz:450, fck:25, gammaC:1.5,
+          rho_ly:0.008, rho_lz:0.008, VEd:2200, p_net:180, betaFixed:1.15 },
+    out: { value:0.850690, "intermediari.d":450, "intermediari.k":1.666667, "intermediari.vRdc_base":0.542884,
+           "intermediari.a_crit":594.45, "intermediari.dV":521.4289, "intermediari.VEd_red":1678.5711,
+           "intermediari.vEd":0.699210, "intermediari.vRd":0.821928, verdict:"trece" },
+    tol: 2e-3 },
+  { name: "Caz 9 — CAPĂT DE PERETE (arie alungită c2/c1=4,8)",
+    ref: "golden-tests.md §9 · §6.4.3 + §6.4.2",
+    fn: "perete",
+    in: { shape:"rect", c1:250, c2:1200, D:null, dy:240, dz:240, fck:30, gammaC:1.5,
+          rho_ly:0.010, rho_lz:0.010, sigma_cp:0, VEd:1500, betaFixed:1.4 },
+    out: { value:0.713248, "intermediari.d":240, "intermediari.u1":5915.929, "intermediari.v_Ed":1.479058,
+           "intermediari.alungit":true, verdict:"armaturi" },
+    tol: 1e-4 },
+];
+</script>
+
+<script>
+"use strict";
+const APP = {
+  id: "strapungere-ec2",
+  titluRaport: "Verificare la străpungere",
+  subtitluRaport: "Dală / radier de beton armat · SR EN 1992-1-1:2004 (Eurocod 2), §6.4.2–6.4.5, §9.4.3 + NP 112/2014",
+  footerRaport: "Calcul conform SR EN 1992-1-1:2004, §6.4 și §9.4.3, cu companion NP 112/2014 (radiere/fundații) și valorile recomandate CEN pentru C_Rd,c, v_min, k1 și β (de confirmat cu Anexa Națională). Gujoanele comerciale se dimensionează prin Agrement Tehnic European (§6.4.5(5)). Rezultat orientativ — verificarea ipotezelor și responsabilitatea proiectării revin inginerului proiectant.",
+};
+const TITLES = {
+  calc_res: "Verificare la străpungere — dală pe stâlp interior (SR EN 1992-1-1:2004, §6.4)",
+  arm_res: "Armare de străpungere — dimensionare A_sw (SR EN 1992-1-1:2004, §6.4.5 + §9.4.3)",
+  rad_res: "Străpungerea radierelor și fundațiilor (SR EN 1992-1-1:2004, §6.4.4(2) + NP 112/2014)",
+  per_res: "Străpungere la capăt de perete — arie alungită (SR EN 1992-1-1:2004, §6.4.2–6.4.3)" };
+
+const $ = id => document.getElementById(id);
+const ro = (x,d=0) => isFinite(x) ? x.toLocaleString("ro-RO",{minimumFractionDigits:d,maximumFractionDigits:d}) : "—";
+const expn = (x,d=2) => { if(!isFinite(x)) return "—"; const [m,e]=x.toExponential(d).split("e"); return m.replace(".",",")+"·10<sup>"+(+e)+"</sup>"; };
+const num = id => parseFloat(($(id).value+"").replace(",","."));
+const showErr = (id,m) => { const e=$(id); if(m){e.textContent="• "+m;e.classList.add("show");} else e.classList.remove("show"); };
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1700); }
+function esc(s){return (s+"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* ── UI — leagă panoul de calcul de motor ── */
+const UI = {
+  calc(){
+    const shape = $("calc_shape").value, rect = shape !== "circ";
+    const c1 = num("calc_c1"), c2 = num("calc_c2"), D = num("calc_D");
+    const dy = num("calc_dy"), dz = num("calc_dz");
+    const fck = num("calc_fck"), gC = num("calc_gc");
+    const rly = num("calc_rly"), rlz = num("calc_rlz"), scp = num("calc_scp");
+    const VEd = num("calc_ved"), MEd = num("calc_med");
+    const bmode = $("calc_bmode").value, bfix = num("calc_bfix");
+    /* validări — limitele din breviar-tehnic.md §6 */
+    if (rect && !(c1 >= 100 && c1 <= 2000 && c2 >= 100 && c2 <= 2000))
+      return showErr("calc_err", "laturile stâlpului c₁, c₂ trebuie să fie între 100 și 2000 mm.");
+    if (!rect && !(D >= 100 && D <= 2000))
+      return showErr("calc_err", "diametrul D trebuie să fie între 100 și 2000 mm.");
+    if (!(dy >= 50 && dy <= 1000 && dz >= 50 && dz <= 1000))
+      return showErr("calc_err", "înălțimile utile d_y, d_z trebuie să fie între 50 și 1000 mm.");
+    if (!(fck >= 12 && fck <= 90))
+      return showErr("calc_err", "f_ck trebuie să fie între 12 și 90 MPa (clasele C12/15…C90/105, EC2 tab. 3.1).");
+    if (!(gC >= 1.0 && gC <= 2.0))
+      return showErr("calc_err", "γ_C plauzibil: 1,0–2,0 (tab. 2.1N: 1,5 permanent · 1,2 accidental).");
+    if (!(rly > 0 && rly <= 0.04 && rlz > 0 && rlz <= 0.04))
+      return showErr("calc_err", "ρ se introduce ca raport, 0,0005–0,04 (ex. 0,008 = 0,8 %).");
+    if (!(scp >= 0))
+      return showErr("calc_err", "σ_cp nu poate fi negativ (compresiunea e pozitivă).");
+    if (!(VEd > 0 && VEd <= 20000))
+      return showErr("calc_err", "V_Ed trebuie să fie pozitiv (în kN).");
+    if (bmode === "fixed" && !(bfix >= 1 && bfix <= 2))
+      return showErr("calc_err", "β trebuie să fie între 1,0 și 2,0 (recomandat: 1,15 / 1,4 / 1,5 — fig. 6.21N).");
+    if (bmode === "calc" && !(MEd >= 0))
+      return showErr("calc_err", "M_Ed nu poate fi negativ — introdu modulul momentului, în kNm.");
+    showErr("calc_err", "");
+    const r = ENGINE.strapungere({ shape, c1, c2, D, dy, dz, fck, gammaC: gC,
+      rho_ly: rly, rho_lz: rlz, sigma_cp: scp, VEd, MEd: bmode === "calc" ? MEd : 0,
+      betaMode: bmode, betaFixed: bfix });
+    const i = r.intermediari;
+    const verdictHTML = r.verdict === "trece"
+      ? "✓ <b>Trece fără armături de străpungere:</b> v<sub>Ed</sub> = " + ro(i.v_Ed,3)
+        + " MPa ≤ v<sub>Rd,c</sub> = " + ro(i.vRdc,3) + " MPa (§6.4.3(2b)). La fața stâlpului: v<sub>Ed,0</sub> = "
+        + ro(i.v_Ed0,3) + " ≤ v<sub>Rd,max</sub> = " + ro(i.vRdmax,3) + " MPa."
+      : r.verdict === "armaturi"
+      ? "△ <b>Necesită armături de străpungere</b> (§6.4.3(2c)): v<sub>Ed</sub> = " + ro(i.v_Ed,3)
+        + " MPa &gt; v<sub>Rd,c</sub> = " + ro(i.vRdc,3) + " MPa. Dimensionarea armăturilor: §6.4.5 ec. (6.52) — în afara aplicației. u<sub>out,ef</sub> ≈ "
+        + ro(i.u_out,0) + " mm."
+      : "✗ <b>NU trece — zdrobirea bielelor:</b> v<sub>Ed,0</sub> = " + ro(i.v_Ed0,3)
+        + " MPa &gt; v<sub>Rd,max</sub> = " + ro(i.vRdmax,3) + " MPa (ec. 6.53). Mărește grosimea plăcii, stâlpul sau clasa betonului.";
+    render("calc_res", r, {
+      label: "Rezistența la străpungere fără armături",
+      simbol: "v<sub>Rd,c</sub> =",
+      zecimale: 3,
+      metoda: verdictHTML,
+      note: r.avertismente.length ? r.avertismente.join(" · ") : "" });
+  },
+
+  armare(){
+    const shape = $("arm_shape").value, rect = shape !== "circ";
+    const mode = $("arm_mode").value;
+    const c1 = num("arm_c1"), c2 = num("arm_c2"), D = num("arm_D");
+    const dy = num("arm_dy"), dz = num("arm_dz");
+    const fck = num("arm_fck"), gC = num("arm_gc");
+    const rly = num("arm_rly"), rlz = num("arm_rlz");
+    const VEd = num("arm_ved"), bfix = num("arm_bfix");
+    const fyk = num("arm_fyk"), sr = num("arm_sr"), st = num("arm_st"), alpha = num("arm_alpha");
+    if (rect && !(c1 >= 100 && c1 <= 2000 && c2 >= 100 && c2 <= 2000))
+      return showErr("arm_err", "laturile stâlpului c₁, c₂ trebuie să fie între 100 și 2000 mm.");
+    if (!rect && !(D >= 100 && D <= 2000))
+      return showErr("arm_err", "diametrul D trebuie să fie între 100 și 2000 mm.");
+    if (!(dy >= 50 && dy <= 1000 && dz >= 50 && dz <= 1000))
+      return showErr("arm_err", "înălțimile utile d_y, d_z trebuie să fie între 50 și 1000 mm.");
+    if (!(fck >= 12 && fck <= 90)) return showErr("arm_err", "f_ck trebuie să fie între 12 și 90 MPa.");
+    if (!(gC >= 1.0 && gC <= 2.0)) return showErr("arm_err", "γ_C plauzibil: 1,0–2,0.");
+    if (!(rly > 0 && rly <= 0.04 && rlz > 0 && rlz <= 0.04)) return showErr("arm_err", "ρ ca raport, 0,0005–0,04.");
+    if (!(VEd > 0 && VEd <= 20000)) return showErr("arm_err", "V_Ed trebuie să fie pozitiv (kN).");
+    if (!(bfix >= 1 && bfix <= 2)) return showErr("arm_err", "β între 1,0 și 2,0.");
+    if (!(fyk >= 220 && fyk <= 600)) return showErr("arm_err", "f_yk plauzibil: 220–600 MPa (B500 → 500).");
+    if (!(sr >= 30 && sr <= 500)) return showErr("arm_err", "s_r plauzibil: 30–500 mm (≤ 0,75·d).");
+    if (!(st >= 30 && st <= 800)) return showErr("arm_err", "s_t plauzibil: 30–800 mm.");
+    if (mode === "inclinate" && !(alpha >= 30 && alpha <= 90)) return showErr("arm_err", "α între 30° și 90° (min. 30° la un singur rând de bare ridicate).");
+    showErr("arm_err", "");
+    const r = ENGINE.armare({ shape, c1, c2, D, dy, dz, fck, gammaC: gC, rho_ly: rly, rho_lz: rlz,
+      sigma_cp: 0, VEd, betaFixed: bfix, mode, fyk, sr, st, alpha });
+    const i = r.intermediari;
+    const metoda = r.verdict === "zdrobire"
+      ? "✗ <b>Bielele se zdrobesc la fața stâlpului</b> — armătura NU rezolvă; mărește secțiunea. A<sub>sw</sub> = " + ro(i.Asw_nec,0) + " mm² e doar informativ."
+      : r.verdict === "trece"
+      ? "○ <b>Armătura nu e de fapt necesară</b> (v<sub>Ed</sub> ≤ v<sub>Rd,c</sub>). Rezultatul de mai jos e informativ."
+      : "△ <b>A<sub>sw</sub> = " + ro(i.Asw_nec,0) + " mm²/rând</b> · A<sub>sw,min</sub> = " + ro(i.Asw_min,1)
+        + " mm²/ramură · f<sub>ywd,ef</sub> = " + ro(i.fywd_ef,1) + " MPa · u<sub>out,ef</sub> ≈ " + ro(i.u_out,0) + " mm.";
+    render("arm_res", r, {
+      label: "Aria de armătură de străpungere pe un rând",
+      simbol: "A<sub>sw</sub> =", zecimale: 0,
+      metoda,
+      note: r.avertismente.length ? r.avertismente.join(" · ") : "" });
+  },
+
+  radier(){
+    const shape = $("rad_shape").value, rect = shape !== "circ";
+    const c1 = num("rad_c1"), c2 = num("rad_c2"), D = num("rad_D");
+    const dy = num("rad_dy"), dz = num("rad_dz");
+    const fck = num("rad_fck"), gC = num("rad_gc");
+    const rly = num("rad_rly"), rlz = num("rad_rlz");
+    const VEd = num("rad_ved"), pnet = num("rad_pnet"), bfix = num("rad_bfix");
+    if (rect && !(c1 >= 100 && c1 <= 3000 && c2 >= 100 && c2 <= 3000))
+      return showErr("rad_err", "laturile stâlpului c₁, c₂ trebuie să fie între 100 și 3000 mm.");
+    if (!rect && !(D >= 100 && D <= 3000)) return showErr("rad_err", "diametrul D între 100 și 3000 mm.");
+    if (!(dy >= 80 && dy <= 2000 && dz >= 80 && dz <= 2000))
+      return showErr("rad_err", "înălțimile utile d_y, d_z trebuie să fie între 80 și 2000 mm.");
+    if (!(fck >= 12 && fck <= 90)) return showErr("rad_err", "f_ck trebuie să fie între 12 și 90 MPa.");
+    if (!(gC >= 1.0 && gC <= 2.0)) return showErr("rad_err", "γ_C plauzibil: 1,0–2,0.");
+    if (!(rly > 0 && rly <= 0.04 && rlz > 0 && rlz <= 0.04)) return showErr("rad_err", "ρ ca raport, 0,0005–0,04.");
+    if (!(VEd > 0 && VEd <= 30000)) return showErr("rad_err", "N_Fd trebuie să fie pozitiv (kN).");
+    if (!(pnet >= 0 && pnet <= 1000)) return showErr("rad_err", "p_net plauzibil: 0–1000 kPa (deja net).");
+    if (!(bfix >= 1 && bfix <= 2)) return showErr("rad_err", "β între 1,0 și 2,0 (NP 112: 1,15 / 1,5).");
+    showErr("rad_err", "");
+    const r = ENGINE.radier({ shape, c1, c2, D, dy, dz, fck, gammaC: gC, rho_ly: rly, rho_lz: rlz,
+      VEd, p_net: pnet, betaFixed: bfix });
+    const i = r.intermediari;
+    const metoda = r.verdict === "trece"
+      ? "✓ <b>Trece fără armături:</b> pe perimetrul critic (a = " + ro(i.a_crit,0) + " mm) v<sub>Ed</sub> = "
+        + ro(i.vEd,3) + " MPa ≤ v<sub>Rd</sub> = " + ro(i.vRd,3) + " MPa (raport " + ro(i.ratio,2) + "). Forța redusă V<sub>Ed,red</sub> = " + ro(i.VEd_red,0) + " kN."
+      : "△ <b>Necesită armături:</b> pe perimetrul critic (a = " + ro(i.a_crit,0) + " mm) v<sub>Ed</sub> = "
+        + ro(i.vEd,3) + " MPa &gt; v<sub>Rd</sub> = " + ro(i.vRd,3) + " MPa (raport " + ro(i.ratio,2) + "). Vezi panoul „Armare de străpungere”.";
+    render("rad_res", r, {
+      label: "Raport de utilizare pe perimetrul critic",
+      simbol: "v<sub>Ed</sub>/v<sub>Rd</sub> =", zecimale: 3,
+      metoda,
+      note: r.avertismente.length ? r.avertismente.join(" · ") : "" });
+  },
+
+  perete(){
+    const c1 = num("per_c1"), c2 = num("per_c2");
+    const dy = num("per_dy"), dz = num("per_dz");
+    const fck = num("per_fck"), gC = num("per_gc");
+    const rly = num("per_rly"), rlz = num("per_rlz");
+    const VEd = num("per_ved"), bfix = num("per_bfix");
+    if (!(c1 >= 100 && c1 <= 1000)) return showErr("per_err", "grosimea peretelui c₁ între 100 și 1000 mm.");
+    if (!(c2 >= 200 && c2 <= 6000)) return showErr("per_err", "lungimea capătului c₂ între 200 și 6000 mm.");
+    if (!(dy >= 50 && dy <= 1500 && dz >= 50 && dz <= 1500))
+      return showErr("per_err", "înălțimile utile d_y, d_z trebuie să fie între 50 și 1500 mm.");
+    if (!(fck >= 12 && fck <= 90)) return showErr("per_err", "f_ck trebuie să fie între 12 și 90 MPa.");
+    if (!(gC >= 1.0 && gC <= 2.0)) return showErr("per_err", "γ_C plauzibil: 1,0–2,0.");
+    if (!(rly > 0 && rly <= 0.04 && rlz > 0 && rlz <= 0.04)) return showErr("per_err", "ρ ca raport, 0,0005–0,04.");
+    if (!(VEd > 0 && VEd <= 30000)) return showErr("per_err", "V_Ed trebuie să fie pozitiv (kN).");
+    if (!(bfix >= 1 && bfix <= 2)) return showErr("per_err", "β între 1,0 și 2,0 (1,4 capăt la margine).");
+    showErr("per_err", "");
+    const r = ENGINE.perete({ shape: "rect", c1, c2, D: null, dy, dz, fck, gammaC: gC,
+      rho_ly: rly, rho_lz: rlz, sigma_cp: 0, VEd, betaFixed: bfix });
+    const i = r.intermediari;
+    const verdictHTML = r.verdict === "trece"
+      ? "✓ <b>Trece fără armături:</b> v<sub>Ed</sub> = " + ro(i.v_Ed,3) + " MPa ≤ v<sub>Rd,c</sub> = " + ro(i.vRdc,3) + " MPa."
+      : r.verdict === "armaturi"
+      ? "△ <b>Necesită armături de străpungere:</b> v<sub>Ed</sub> = " + ro(i.v_Ed,3) + " MPa &gt; v<sub>Rd,c</sub> = " + ro(i.vRdc,3) + " MPa (vezi panoul „Armare”)."
+      : "✗ <b>NU trece — zdrobirea bielelor:</b> v<sub>Ed,0</sub> = " + ro(i.v_Ed0,3) + " MPa &gt; v<sub>Rd,max</sub> = " + ro(i.vRdmax,3) + " MPa.";
+    const alungitNote = i.alungit ? "△ Arie alungită (c₂/c₁ = " + ro(i.c2c1,1) + "): verifică local la capetele peretelui." : "";
+    render("per_res", r, {
+      label: "Rezistența la străpungere fără armături",
+      simbol: "v<sub>Rd,c</sub> =", zecimale: 3,
+      metoda: verdictHTML,
+      note: [alungitNote, r.avertismente.join(" · ")].filter(Boolean).join(" · ") });
+  },
+};
+
+/* ── Afișarea rezultatului + breviar pas-cu-pas (nu modifica) ── */
+function render(elId, r, opts){
+  opts = opts || {};
+  const el=$(elId); el._steps = r.pasi;
+  el.innerHTML = `
+    <div class="res-top">
+      <div><div class="res-label">${opts.label||"Rezultat"}</div>
+        <div class="res-val">${opts.simbol||""} <b>${typeof opts.valFormat==="function"?opts.valFormat(r.value):ro(r.value,opts.zecimale??2)}</b> <span class="unit">${r.unit||""}</span></div></div>
+      <div class="res-actions"><button class="btn-soft btn-pdf" onclick="dlBreviar('${elId}')">Raport PDF</button></div>
+    </div>
+    ${opts.metoda?`<p class="res-note method-note">${opts.metoda}</p>`:""}
+    ${opts.note?`<p class="res-note">${opts.note}</p>`:""}
+    <details class="steps" open><summary>Breviar de calcul · pas cu pas</summary>${breviarList(r.pasi)}</details>`;
+  el.classList.add("show");
+}
+
+/* ── Breviar pas-cu-pas — formatele t/ref/d/c/f/why (nu modifica) ── */
+function calcBlock(c){
+  return `<div class="calc"><span class="lhs">${c.lhs}</span>`
+    + c.lines.map((l,i)=>`<span class="rhs${i===c.lines.length-1&&c.lines.length>1?" fin":""}">= ${l}</span>`).join("")
+    + `</div>`;
+}
+function dlistHTML(d){
+  return `<div class="dlist">`+d.map(p=>`<span class="dk">${p[0]}</span><span class="dv">= ${p[1]}</span>`).join("")+`</div>`;
+}
+function stepHTML(s){
+  let body="";
+  if(s.d) body=dlistHTML(s.d);
+  else if(s.c) body=calcBlock(s.c);
+  else if(s.f) body=`<div class="bf">${s.f}</div>`;
+  return `<li><div class="bhd"><span class="bt">${s.t}</span>${s.ref?`<span class="bref">${s.ref}</span>`:""}</div>`
+    +body+(s.why?`<div class="bw2">${s.why}</div>`:"")+`</li>`;
+}
+function breviarList(steps){ return `<ol class="breviar">`+steps.map(stepHTML).join("")+`</ol>`; }
+
+/* ── Raport PDF A4 — breviar tipăribil, mereu în paleta de zi (nu modifica) ── */
+function docMeta(){
+  const g=id=>{const e=$(id);return e?(e.value||"").trim():"";};
+  return {proj:g("doc_proj"),ben:g("doc_ben"),loc:g("doc_loc"),no:g("doc_no"),phase:g("doc_phase"),rev:g("doc_rev"),by:g("doc_by"),chk:g("doc_chk")};
+}
+function reportSVG(el){
+  const panel=el.closest("section.panel");
+  let svg=panel?panel.querySelector("figure svg"):null;
+  if(!svg) svg=document.querySelector(".hero figure.art svg");
+  return svg?svg.outerHTML:"";
+}
+function buildReport(elId){
+  const el=$(elId);
+  const title=TITLES[elId]||APP.titluRaport;
+  const valEl=el.querySelector(".res-val"), val=valEl?valEl.innerText.trim():"";
+  const labEl=el.querySelector(".res-label"), lab=labEl?labEl.innerText.trim():"Rezultat";
+  const steps=el._steps||[];
+  const extra=el.querySelector(".sttable"); const tableHtml=extra?extra.outerHTML:"";
+  const svgHtml=reportSVG(el);
+  const m=docMeta();
+  const d=new Date(), ds=d.toLocaleDateString("ro-RO")+" "+d.toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});
+  const r=(k,v)=>v?`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`:"";
+  const info=r("Proiect / obiectiv",m.proj)+r("Beneficiar",m.ben)+r("Amplasament",m.loc)
+    +r("Indicativ document",m.no)+r("Faza",m.phase)+r("Revizie",m.rev)+r("Data",ds);
+  return `<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><title>Breviar — ${esc(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--soil:#E7D7AF;--soil2:#DBC798;--soil3:#CDB783;--accent:#DD8E27;--accent-strong:#A8650F;
+--accent-soft:#F8E7C2;--on-accent:#3D2C08;--ink:#3B3320;--ink-2:#6B5F43;--ink-3:#9A8B68;
+--line:#E9DCBB;--line-2:#DAC89E;
+--serif:"Fraunces",Georgia,'Times New Roman',serif;--sans:"Nunito",ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;}
+*{box-sizing:border-box}
+body{font-family:var(--serif);max-width:790px;margin:0 auto;padding:26px 32px 64px;
+color:var(--ink);line-height:1.6;font-variant-numeric:tabular-nums lining-nums}
+.eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
+text-transform:uppercase;color:var(--accent-strong);font-weight:700}
+h1{font-size:1.32rem;font-weight:500;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--ink-3);font-size:.84rem;margin:0 0 16px;font-family:var(--sans)}
+.tb{width:100%;border-collapse:collapse;margin:0 0 22px;font-family:var(--sans);font-size:.82rem}
+.tb th,.tb td{border:1px solid var(--line-2);padding:6px 11px;vertical-align:top;text-align:left}
+.tb th{background:#F4EBD2;font-weight:600;width:32%;color:var(--ink-2)}
+h2{font-size:.92rem;font-weight:600;color:var(--accent-strong);border-bottom:1px solid var(--line);
+padding-bottom:4px;margin:24px 0 9px;font-family:var(--sans);letter-spacing:.02em}
+.res{background:var(--accent-soft);border:1px solid var(--line-2);border-radius:8px;padding:13px 18px;margin:6px 0}
+.res .lab{font-family:var(--sans);font-size:.68rem;letter-spacing:.07em;
+text-transform:uppercase;color:#A8966A;margin-bottom:4px;font-weight:600}
+.res .v{font-size:1.4rem}
+.fig{text-align:center;margin:12px 0 4px}
+.fig svg{max-width:430px;width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px}
+.figcap{font-family:var(--sans);font-size:.74rem;color:var(--ink-3);margin-top:5px}
+.breviar{list-style:none;counter-reset:bv;margin:6px 0 0;padding:0}
+.breviar>li{counter-increment:bv;position:relative;padding:0 0 13px 28px;margin:0}
+.breviar>li::before{content:counter(bv);position:absolute;left:0;top:1px;width:19px;height:19px;display:flex;
+align-items:center;justify-content:center;font-family:var(--sans);font-size:.7rem;
+font-weight:700;color:var(--accent-strong);background:var(--accent-soft);border:1px solid var(--line-2);border-radius:50%}
+.breviar>li:not(:last-child)::after{content:"";position:absolute;left:9px;top:21px;bottom:1px;width:1px;background:var(--line-2)}
+.bhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bt{font-weight:600;font-size:.86rem;color:var(--ink);font-family:var(--sans)}
+.bref{font-family:var(--sans);font-size:.68rem;color:var(--accent-strong);
+background:var(--accent-soft);border:1px solid var(--line-2);padding:1px 7px;border-radius:6px;white-space:nowrap}
+.bf{font-size:.98rem;margin:2px 0 0;color:var(--ink)}
+.bw2{font-family:var(--sans);font-size:.78rem;color:var(--ink-3);margin:2px 0 0}
+.calc{display:grid;grid-template-columns:auto 1fr;column-gap:.45em;align-items:baseline;font-size:.98rem;margin:3px 0 0;color:var(--ink);line-height:1.5}
+.calc .lhs{grid-column:1;grid-row:1;text-align:right}
+.calc .rhs{grid-column:2}
+.calc .rhs.fin{color:var(--accent-strong)}
+.dlist{display:grid;grid-template-columns:auto 1fr;column-gap:.5em;row-gap:2px;align-items:baseline;font-size:.98rem;margin:3px 0 0;color:var(--ink)}
+.dlist .dk{grid-column:1;text-align:right;color:var(--ink-2)}
+.dlist .dv{grid-column:2}
+.sttable{border-collapse:collapse;width:100%;font-size:.78rem;margin:8px 0;font-family:var(--sans)}
+.sttable th,.sttable td{border:1px solid var(--line-2);padding:6px 9px;text-align:center}
+.sttable th{background:#F4EBD2;font-weight:600}
+.sign{display:flex;gap:46px;margin-top:40px;font-family:var(--sans)}
+.sign div{flex:1;border-top:1px solid #B7A87E;padding-top:6px;font-size:.82rem;color:var(--ink-2)}
+.sign b{font-weight:600;color:var(--ink)}
+.foot{margin-top:30px;border-top:1px solid var(--line-2);padding-top:12px;color:var(--ink-3);font-size:.74rem;
+font-family:var(--sans)}
+.bar{position:sticky;top:0;display:flex;gap:10px;justify-content:flex-end;padding:12px 0;margin-bottom:8px}
+.btnp{background:linear-gradient(180deg,#E8A23D,#DD8E27);color:var(--on-accent);border:none;padding:10px 18px;border-radius:9px;cursor:pointer;
+font-family:var(--sans);font-size:.88rem;font-weight:700}
+.btng{background:#fff;color:var(--ink-2);border:1px solid var(--line-2);padding:10px 16px;border-radius:9px;cursor:pointer;
+font-family:var(--sans);font-size:.88rem;font-weight:600}
+sub,sup{line-height:0}
+@media print{.noprint{display:none}body{margin:0;padding:0;max-width:none}@page{margin:16mm}}
+</style></head>
+<body>
+<div class="bar noprint">
+  <button class="btnp" onclick="window.print()">Tipărește / Salvează ca PDF</button>
+  <button class="btng" onclick="window.close()">Închide</button>
+</div>
+<div class="eyebrow">Breviar de calcul</div>
+<h1>${esc(title)}</h1>
+<div class="sub">${APP.subtitluRaport}</div>
+<table class="tb"><tbody>${info||r("Data",ds)}</tbody></table>
+${svgHtml?`<h2>Schemă de calcul</h2><div class="fig">${svgHtml}<div class="figcap">${esc(title)}</div></div>`:""}
+<h2>Rezultat</h2>
+<div class="res"><div class="lab">${esc(lab)}</div><div class="v">${esc(val)}</div></div>
+<h2>Desfășurarea calculului · pas cu pas</h2>
+${breviarList(steps)}
+${tableHtml?("<h2>Detaliu</h2>"+tableHtml):""}
+<div class="sign">
+  <div><b>Întocmit:</b> ${esc(m.by||"…………………………")}</div>
+  <div><b>Verificat:</b> ${esc(m.chk||"…………………………")}</div>
+</div>
+<div class="foot">${APP.footerRaport} Generat ${esc(ds)}.</div>
+</body></html>`;
+}
+function dlBreviar(elId){
+  const el=$(elId);
+  if(!el||!el.classList.contains("show")){toast("Rulează întâi calculul");return;}
+  const doc=buildReport(elId);
+  const w=window.open("","raport_"+APP.id,"width=900,height=1024,scrollbars=yes,resizable=yes");
+  if(!w){ toast("Permite ferestrele pop-up pentru a vedea raportul"); return; }
+  w.document.open(); w.document.write(doc); w.document.close(); w.focus();
+}
+
+/* ── Steppere −/+ și chip-uri de unitate pe câmpuri (nu modifica) ── */
+function stepField(inp,dir){
+  const step=parseFloat(inp.dataset.step)||1;
+  const min=inp.min!==""?parseFloat(inp.min):-Infinity;
+  const max=inp.max!==""?parseFloat(inp.max):Infinity;
+  let cur=parseFloat((inp.value+"").replace(",",".")); if(!isFinite(cur)) cur=isFinite(min)?min:0;
+  let next=cur+dir*step;
+  const dec=((step+"").split(".")[1]||"").length; next=parseFloat(next.toFixed(dec));
+  if(next<min) next=min; if(next>max) next=max;
+  inp.value=next;
+  inp.dispatchEvent(new Event("input",{bubbles:true}));
+  inp.dispatchEvent(new Event("change",{bubbles:true}));
+}
+function groupUnits(){
+  document.querySelectorAll(".grid label.field").forEach(f=>{
+    if(f.querySelector(".ig")) return;
+    const inp=f.querySelector("input"); if(!inp) return;
+    const hint=f.querySelector(".hint");
+    const isNum=inp.type==="number";
+    const ht=hint?hint.textContent.trim():"";
+    const isUnit=!!ht && /[a-zA-Z]/.test(ht) && !/\s/.test(ht);
+    const ig=document.createElement("span"); ig.className="ig"+(isNum?" ig-step":"");
+    inp.after(ig);
+    if(isNum){
+      f.classList.add("has-step");
+      const dec=document.createElement("button"); dec.type="button"; dec.className="stp dec"; dec.textContent="−"; dec.tabIndex=-1; dec.setAttribute("aria-label","Scade valoarea"); dec.addEventListener("click",()=>stepField(inp,-1));
+      ig.appendChild(dec);
+    }
+    ig.appendChild(inp);
+    if(hint && isUnit){ hint.classList.remove("hint"); hint.classList.add("unit"); ig.appendChild(hint); }
+    if(isNum){
+      const inc=document.createElement("button"); inc.type="button"; inc.className="stp inc"; inc.textContent="+"; inc.tabIndex=-1; inc.setAttribute("aria-label","Crește valoarea"); inc.addEventListener("click",()=>stepField(inp,1));
+      ig.appendChild(inc);
+    }
+  });
+}
+
+/* ── Navigare între panouri — ARIA tabs, derivată din DOM (nu modifica) ── */
+const TABS=[...document.querySelectorAll('nav.rail [role=tab]')].map(t=>t.id.replace("tab-",""));
+function switchTab(key,focusPanel){
+  TABS.forEach(k=>{const tab=$("tab-"+k),pan=$("p-"+k);if(!tab||!pan)return;
+    const on=k===key; tab.setAttribute("aria-selected",on?"true":"false"); tab.tabIndex=on?0:-1;
+    pan.hidden=!on; pan.classList.toggle("show",on);});
+  const railEl=$("rail"),at=$("tab-"+key);
+  if(railEl&&at&&railEl.scrollWidth>railEl.clientWidth+4){
+    railEl.scrollTo({left:at.offsetLeft-(railEl.clientWidth-at.offsetWidth)/2,behavior:"smooth"});
+  }
+  try{localStorage.setItem(APP.id+"_tab",key);}catch(e){}
+  if(focusPanel){const p=$("p-"+key);if(p)p.focus();}
+}
+$("rail").addEventListener("click",e=>{const b=e.target.closest('[role=tab]');if(b)switchTab(b.id.replace("tab-",""));});
+$("rail").addEventListener("keydown",e=>{
+  if(!["ArrowDown","ArrowUp","ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;
+  e.preventDefault(); const tabs=[...document.querySelectorAll('[role=tab]')];
+  let i=tabs.findIndex(t=>t.getAttribute("aria-selected")==="true"); if(i<0)i=0;
+  if(e.key==="Home")i=0; else if(e.key==="End")i=tabs.length-1;
+  else if(e.key==="ArrowDown"||e.key==="ArrowRight")i=(i+1)%tabs.length;
+  else i=(i-1+tabs.length)%tabs.length;
+  const key=tabs[i].id.replace("tab-",""); switchTab(key); tabs[i].focus();
+});
+document.querySelectorAll(".choice .go").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.go,true)));
+document.querySelectorAll(".panel").forEach(p=>p.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && e.target.matches("input")){const key=p.id.replace("p-","");if(UI[key]){e.preventDefault();UI[key]();}}
+}));
+
+/* ── Tema zi/noapte (nu modifica) ── */
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);
+  $("themeBtn").setAttribute("aria-checked",t==="dark"?"true":"false");
+  try{localStorage.setItem(APP.id+"_theme",t);}catch(e){}}
+$("themeBtn").addEventListener("click",()=>setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"));
+
+/* ── Auto-verificare: rulează GOLDEN_TESTS în browser (nu modifica) ── */
+function runGoldenTests(){
+  const get=(o,p)=>p.split(".").reduce((x,k)=>(x==null?x:x[k]),o);
+  const res=GOLDEN_TESTS.map(t=>{
+    let got,err=null;
+    if(typeof ENGINE[t.fn]!=="function") err="ENGINE."+t.fn+" nu există";
+    else try{ got=ENGINE[t.fn](JSON.parse(JSON.stringify(t.in))); }catch(e){ err=e.message; }
+    const checks=err?[]:Object.entries(t.out).map(([k,v])=>{
+      const g=get(got,k); const tol=t.tol??1e-6;
+      const ok=(typeof v==="number"&&typeof g==="number")?Math.abs(g-v)<=Math.max(Math.abs(v)*tol,tol):g===v;
+      return {k,v,g,ok};
+    });
+    return {t,err,checks,ok:!err&&checks.every(c=>c.ok)};
+  });
+  const nOk=res.filter(r=>r.ok).length, badge=$("selftest");
+  if(badge){
+    badge.textContent=(nOk===res.length?"✓ Verificat: ":"✗ Verificare eșuată: ")+nOk+"/"+res.length+" teste golden";
+    badge.classList.toggle("bad",nOk!==res.length);
+    badge.onclick=()=>{const d=$("selftest-details");if(d)d.open=!d.open;};
+  }
+  const tbl=$("selftest-table");
+  if(tbl){
+    tbl.innerHTML=`<thead><tr><th>Caz</th><th>Referință</th><th>Verificări</th><th></th></tr></thead><tbody>`+
+      res.map(r=>`<tr><td style="text-align:left">${esc(r.t.name)}</td><td style="text-align:left">${esc(r.t.ref||"")}</td>`+
+        `<td style="text-align:left;font-size:.8rem">${r.err?esc(r.err):r.checks.map(c=>`${c.ok?"✓":"✗"} ${esc(c.k)} = ${esc(String(c.g))} (aşteptat ${esc(String(c.v))})`).join("<br>")}</td>`+
+        `<td>${r.ok?"✓":"✗"}</td></tr>`).join("")+`</tbody>`;
+  }
+  if(nOk!==res.length) console.error("Teste golden eșuate:",res.filter(r=>!r.ok));
+  return nOk===res.length;
+}
+
+/* ── Persistență + inițializare (nu modifica) ── */
+const INPUTS=[...document.querySelectorAll("input[id],select[id]")].map(e=>e.id);
+function saveInputs(){const o={};INPUTS.forEach(id=>{const e=$(id);if(e)o[id]=e.value;});try{localStorage.setItem(APP.id+"_inputs",JSON.stringify(o));}catch(e){}}
+(function init(){
+  try{const t=localStorage.getItem(APP.id+"_theme");if(t)setTheme(t);
+    const saved=JSON.parse(localStorage.getItem(APP.id+"_inputs")||"{}");
+    INPUTS.forEach(id=>{if(saved[id]!=null&&$(id))$(id).value=saved[id];});
+  }catch(e){}
+  groupUnits();
+  let tab=TABS[0]; try{const t=localStorage.getItem(APP.id+"_tab");if(t&&TABS.includes(t))tab=t;}catch(e){}
+  switchTab(tab);
+  INPUTS.forEach(id=>{const e=$(id);if(e)e.addEventListener("change",saveInputs);});
+  runGoldenTests();
+})();
+
+/* ── Comutarea câmpurilor după forma stâlpului și modul β (rulează după init) ── */
+function syncCalcFields(){
+  const rect = $("calc_shape").value !== "circ";
+  $("f_c1").style.display = rect ? "" : "none";
+  $("f_c2").style.display = rect ? "" : "none";
+  $("f_D").style.display = rect ? "none" : "";
+  const fixed = $("calc_bmode").value === "fixed";
+  $("f_bfix").style.display = fixed ? "" : "none";
+  $("f_med").style.display = fixed ? "none" : "";
+}
+$("calc_shape").addEventListener("change", syncCalcFields);
+$("calc_bmode").addEventListener("change", syncCalcFields);
+syncCalcFields();
+
+/* ── Câmpuri condiționale pentru panourile armare / radier ── */
+function syncArmFields(){
+  const rect = $("arm_shape").value !== "circ";
+  $("af_c1").style.display = rect ? "" : "none";
+  $("af_c2").style.display = rect ? "" : "none";
+  $("af_D").style.display = rect ? "none" : "";
+  const inclinate = $("arm_mode").value === "inclinate";
+  $("af_alpha").style.display = inclinate ? "" : "none";   // α relevant doar la bare înclinate
+}
+$("arm_shape").addEventListener("change", syncArmFields);
+$("arm_mode").addEventListener("change", syncArmFields);
+syncArmFields();
+
+function syncRadFields(){
+  const rect = $("rad_shape").value !== "circ";
+  $("rf_c1").style.display = rect ? "" : "none";
+  $("rf_c2").style.display = rect ? "" : "none";
+  $("rf_D").style.display = rect ? "none" : "";
+}
+$("rad_shape").addEventListener("change", syncRadFields);
+syncRadFields();
+</script>
+</body>
+</html>
